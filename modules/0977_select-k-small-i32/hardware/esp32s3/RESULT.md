@@ -1,0 +1,22 @@
+﻿# rm_select_k_small_i32 ESP32-S3 result
+
+- Disposition: SPECIALIZED, restricted in practice to caller-bounded tiny arrays.
+- Device: ESP32-S3 Xtensa LX7 at 240 MHz, Arduino core; serial interface at 115200 baud.
+- Contract: return `sorted(values)[k]`, preserving caller input. Invalid pointers, zero count, or `k >= count` return false and leave output untouched.
+- Implementation: for each element count preceding `(value,index)` pairs, return when its rank equals `k`; no heap, copy buffer, or signed arithmetic.
+- Independent oracle: Python `sorted(values)[k]`.
+- Final device validation: two runs of 37,379 queries each, 74,758 total; 1,641 exhaustive queries (length 1..5, values -1/0/1), 10,738 exhaustive boundary queries (all ranks for arrays length 1..4 over seven int32 endpoint values), and 25,000 seeded full-width queries (length 1..16) per run. Zero mismatches.
+- Device startup checks, both runs: duplicate values, null input, zero count, out-of-range rank, output unchanged on invalid calls, and output aliasing an input slot all passed.
+- Host validation: GCC strict C99 test passed 145,636 exhaustive queries, 10,738 boundary queries, 100,000 seeded full-width queries, invalid-call checks, and aliasing. Clang 22 / clang-cl 22 source-only compilation passed. Xtensa GCC strict compile passed; Arduino firmware build passed.
+- Sanitizers: ASan/UBSan not available; local GCC link reported missing `libasan` and `libubsan`.
+- Xtensa frame: 32 bytes at `-Os`, no persistent state or heap use.
+- ESP32-S3 timing at 240 MHz; average of 100,000 calls, including matching deterministic input generation and volatile result consumption; repeated twice with same numbers:
+  - n=4, k=1: rank scan 183 cycles (0.763 us), copy-sort 195 (0.813 us).
+  - n=8, k=3: rank scan 527 cycles (2.196 us), copy-sort 466 (1.942 us).
+  - n=12, k=5: rank scan 936 cycles (3.900 us), copy-sort 821 (3.421 us).
+- Workstation GCC benchmark, 500,000 queries at n=12/k=5: rank scan 0.019 s, copy-sort 0.014 s.
+- Firmware image with serial harness: 310,428 bytes flash; 22,184 bytes globals. These include the test harness.
+- Useful when: a caller-enforced tiny integer array needs one order statistic without mutation or temporary sorted storage. The only measured speed win was the four-element case.
+- Not useful when: input can be larger, multiple ranks are needed, or real-time latency dominates. Sorting was faster at n=8 and n=12; use a bounded sort or selection method for larger arrays.
+- Redundancy: no direct production generic kth-smallest API was found; fixed extrema/top/bottom APIs return narrower ranks. A normal copy-sort is a strong alternative and wins on the larger measured cases.
+- Final assessment: mathematically reliable and low-workspace, but quadratic and only competitive for tiny bounded inputs. Keep isolated as SPECIALIZED; do not integrate into the public API based on this evidence.

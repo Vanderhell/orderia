@@ -1,0 +1,53 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+851,lookup_wrapped_i32,utility,general_helpers,products/families/utility/general_helpers/0851_lookup_wrapped_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+852,lookup_mirrored_i32,utility,general_helpers,products/families/utility/general_helpers/0852_lookup_mirrored_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+967,second_min5_i32,utility,general_helpers,products/families/utility/general_helpers/0967_second_min5_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+968,second_max5_i32,utility,general_helpers,products/families/utility/general_helpers/0968_second_max5_i32,1,1,1,true,low,utility residual; manual classification required
+969,argmin3_i32,utility,general_helpers,products/families/utility/general_helpers/0969_argmin3_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+970,argmax3_i32,utility,general_helpers,products/families/utility/general_helpers/0970_argmax3_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+971,argmin5_i32,utility,general_helpers,products/families/utility/general_helpers/0971_argmin5_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+972,argmax5_i32,utility,general_helpers,products/families/utility/general_helpers/0972_argmax5_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+973,top2_i32,utility,general_helpers,products/families/utility/general_helpers/0973_top2_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+974,bottom2_i32,utility,general_helpers,products/families/utility/general_helpers/0974_bottom2_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+975,rank3_i32,utility,general_helpers,products/families/utility/general_helpers/0975_rank3_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+976,rank5_i32,utility,general_helpers,products/families/utility/general_helpers/0976_rank5_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+977,select_k_small_i32,utility,general_helpers,products/families/utility/general_helpers/0977_select_k_small_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+978,closest_of3_i32,utility,general_helpers,products/families/utility/general_helpers/0978_closest_of3_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+979,farthest_of3_i32,utility,general_helpers,products/families/utility/general_helpers/0979_farthest_of3_i32,1,1,1,true,medium,utility subfamily name rule; inspect contract
+1102,is_monotonic_dec_i32,utility,general_helpers,products/families/utility/general_helpers/1102_is_monotonic_dec_i32,1,1,1,false,high,explicit operation-name cross-domain review
+1103,is_strict_inc_i32,utility,general_helpers,products/families/utility/general_helpers/1103_is_strict_inc_i32,1,1,1,false,high,explicit operation-name cross-domain review
+1104,is_strict_dec_i32,utility,general_helpers,products/families/utility/general_helpers/1104_is_strict_dec_i32,1,1,1,false,high,explicit operation-name cross-domain review
+1516,cell_min_index_u32,utility,general_helpers,products/families/utility/general_helpers/1516_cell_min_index_u32,1,1,1,false,low,utility residual; manual classification required
+1517,cell_max_index_u32,utility,general_helpers,products/families/utility/general_helpers/1517_cell_max_index_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1821,sort2_i32,utility,general_helpers,products/families/utility/general_helpers/1821_sort2_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1828,sort_network8_i32,utility,general_helpers,products/families/utility/general_helpers/1828_sort_network8_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1838,unique_sorted_count_i32,utility,general_helpers,products/families/utility/general_helpers/1838_unique_sorted_count_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1839,dedup_sorted_i32,utility,general_helpers,products/families/utility/general_helpers/1839_dedup_sorted_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+1840,sorted_gap_max_i32,utility,general_helpers,products/families/utility/general_helpers/1840_sorted_gap_max_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+2151,signed_rank_encode_i32,utility,general_helpers,products/families/utility/general_helpers/2151_signed_rank_encode_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2152,signed_rank_decode_i32,utility,general_helpers,products/families/utility/general_helpers/2152_signed_rank_decode_i32,0,0,1,false,medium,utility subfamily name rule; inspect contract
+2153,signed_monotonic_encode_i32,utility,general_helpers,products/families/utility/general_helpers/2153_signed_monotonic_encode_i32,0,0,1,false,low,utility residual; manual classification required
+2154,signed_monotonic_decode_i32,utility,general_helpers,products/families/utility/general_helpers/2154_signed_monotonic_decode_i32,0,0,1,false,low,utility residual; manual classification required
+2214,transition_min_gap_u32,utility,general_helpers,products/families/utility/general_helpers/2214_transition_min_gap_u32,1,1,1,false,low,utility residual; manual classification required
+2215,transition_max_gap_u32,utility,general_helpers,products/families/utility/general_helpers/2215_transition_max_gap_u32,1,1,1,false,low,utility residual; manual classification required
+3946,vote_2oo4_bool,utility,general_helpers,products/families/utility/general_helpers/3946_vote_2oo4_bool,1,1,1,false,low,utility residual; manual classification required
+3947,vote_3oo4_bool,utility,general_helpers,products/families/utility/general_helpers/3947_vote_3oo4_bool,1,1,1,false,low,utility residual; manual classification required
+3992,i32_order_pair_i32,utility,general_helpers,products/families/utility/general_helpers/3992_i32_order_pair_i32,1,1,0,false,medium,utility subfamily name rule; inspect contract
+3998,i32_nearest_endpoint_i32,utility,general_helpers,products/families/utility/general_helpers/3998_i32_nearest_endpoint_i32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+3999,u32_nearest_endpoint_u32,utility,general_helpers,products/families/utility/general_helpers/3999_u32_nearest_endpoint_u32,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4298,rank1_u64,utility,general_helpers,products/families/utility/general_helpers/4298_rank1_u64,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4299,select1_u64,utility,general_helpers,products/families/utility/general_helpers/4299_select1_u64,1,1,1,false,medium,utility subfamily name rule; inspect contract
+4341,lut_delta_encode_i32,utility,general_helpers,products/families/utility/general_helpers/4341_lut_delta_encode_i32,1,1,0,false,low,utility residual; manual classification required
+4342,lut_delta_decode_i32,utility,general_helpers,products/families/utility/general_helpers/4342_lut_delta_decode_i32,1,1,0,false,low,utility residual; manual classification required
+4343,lut_base_delta_i32,utility,general_helpers,products/families/utility/general_helpers/4343_lut_base_delta_i32,1,1,0,false,low,utility residual; manual classification required
+4345,lut_pack_size_u32,utility,general_helpers,products/families/utility/general_helpers/4345_lut_pack_size_u32,1,1,0,false,low,utility residual; manual classification required
+4348,lut_piecewise_error_i32,utility,general_helpers,products/families/utility/general_helpers/4348_lut_piecewise_error_i32,1,1,0,false,low,utility residual; manual classification required
+4355,lut_sparse_index_u32,utility,general_helpers,products/families/utility/general_helpers/4355_lut_sparse_index_u32,1,1,0,false,low,utility residual; manual classification required
+4374,approx_adaptive_knots_u32,utility,general_helpers,products/families/utility/general_helpers/4374_approx_adaptive_knots_u32,1,1,0,false,low,utility residual; manual classification required
+4384,poly_i32_horner,utility,general_helpers,products/families/utility/general_helpers/4384_poly_i32_horner,1,1,0,false,low,utility residual; manual classification required
+4388,poly_i32_bound_eval,utility,general_helpers,products/families/utility/general_helpers/4388_poly_i32_bound_eval,1,1,1,false,low,utility residual; manual classification required
+4389,poly_i32_sign_at,utility,general_helpers,products/families/utility/general_helpers/4389_poly_i32_sign_at,1,1,1,false,low,utility residual; manual classification required
+4391,poly_i32_monotonic_hint,utility,general_helpers,products/families/utility/general_helpers/4391_poly_i32_monotonic_hint,1,1,1,false,low,utility residual; manual classification required
+4392,poly_i32_vertex_hint,utility,general_helpers,products/families/utility/general_helpers/4392_poly_i32_vertex_hint,1,1,1,false,low,utility residual; manual classification required
+4394,poly_i32_shift_x,utility,general_helpers,products/families/utility/general_helpers/4394_poly_i32_shift_x,1,1,1,false,low,utility residual; manual classification required
+4399,poly_i32_symmetry_hint,utility,general_helpers,products/families/utility/general_helpers/4399_poly_i32_symmetry_hint,1,1,1,false,low,utility residual; manual classification required

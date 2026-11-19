@@ -1,0 +1,21 @@
+candidate_id,primitive_name,test,reason
+967,second_min5_i32,test_second_min5.c,broken relative include in source package
+968,second_max5_i32,test_second_max5.c,broken relative include in source package
+969,argmin3_i32,test_argmin3.c,broken relative include in source package
+970,argmax3_i32,test_argmax3.c,broken relative include in source package
+971,argmin5_i32,test_argmin5.c,broken relative include in source package
+972,argmax5_i32,test_argmax5.c,broken relative include in source package
+973,top2_i32,test_top2.c,broken relative include in source package
+974,bottom2_i32,test_bottom2.c,broken relative include in source package
+975,rank3_i32,test_rank3.c,broken relative include in source package
+976,rank5_i32,test_rank5.c,broken relative include in source package
+977,select_k_small_i32,test_select_k.c,broken relative include in source package
+978,closest_of3_i32,test_closest3.c,broken relative include in source package
+979,farthest_of3_i32,test_farthest3.c,broken relative include in source package
+1102,is_monotonic_dec_i32,test_monotonic_dec.c,broken relative include in source package
+1103,is_strict_inc_i32,test_strict_inc.c,broken relative include in source package
+1104,is_strict_dec_i32,test_strict_dec.c,broken relative include in source package
+2151,signed_rank_encode_i32,differential.c,broken relative include in source package
+2152,signed_rank_decode_i32,differential.c,broken relative include in source package
+2153,signed_monotonic_encode_i32,differential.c,broken relative include in source package
+2154,signed_monotonic_decode_i32,differential.c,broken relative include in source package
