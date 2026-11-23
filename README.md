@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Orderia — Sorting, searching, selection and ordered lookup"></p>
+<p align="center"><img src="assets/banner.svg" alt="Orderia"></p>
 
 # Orderia
 
-**Sorting, searching, selection and ordered lookup.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
