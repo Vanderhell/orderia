@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "sort_network8_i32.h"
 #include <assert.h>
 #include <limits.h>

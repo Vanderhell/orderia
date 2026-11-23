@@ -2,7 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/bottom2.h"
+#include "pc_bottom2.h"
 static uint32_t s=0x149f8a63u;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static void ref(int32_t *v,size_t n,int32_t *a,int32_t *b){for(size_t i=1;i<n;i++){int32_t x=v[i];size_t j=i;while(j&&v[j-1]>x){v[j]=v[j-1];j--;}v[j]=x;}*a=v[0];*b=v[1];}
 static int check(int32_t*v,size_t n){int32_t q[8],a,b,x=22,y=33;for(size_t i=0;i<n;i++)q[i]=v[i];ref(q,n,&a,&b);return !pc_bottom2_i32_experiment(v,n,&x,&y)||x!=a||y!=b;}

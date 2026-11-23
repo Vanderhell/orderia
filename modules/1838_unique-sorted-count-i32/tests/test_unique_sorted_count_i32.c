@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/unique_sorted_count_i32.h"
 #include <assert.h>
 #include <limits.h>

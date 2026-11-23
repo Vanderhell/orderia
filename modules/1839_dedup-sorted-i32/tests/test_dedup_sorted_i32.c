@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/dedup_sorted_i32.h"
 #include <assert.h>
 #include <limits.h>

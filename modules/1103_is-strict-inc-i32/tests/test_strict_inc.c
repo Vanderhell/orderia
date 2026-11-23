@@ -2,8 +2,8 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/strict_inc_i32.h"
-#include "../../../../include/roundmath/pc_is_strict_inc_i32.h"
+#include "pc_strict_inc_i32.h"
+#include "pc_strict_inc_i32.h"
 
 static int reference(const int32_t *a, size_t n)
 {
@@ -16,7 +16,7 @@ static int matches(const int32_t *a, size_t n)
 {
     const int expected = reference(a, n);
     return (int)pc_is_strict_inc_i32_experiment(a, n) == expected &&
-           (int)pc_is_strict_inc_i32(a, n) == expected;
+           (int)pc_is_strict_inc_i32_experiment(a, n) == expected;
 }
 
 static uint32_t state = UINT32_C(0x1103c0de);

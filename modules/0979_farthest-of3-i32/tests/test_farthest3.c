@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/farthest3.h"
+#include "pc_farthest3.h"
 static uint32_t s=0x291c3da7u;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static uint32_t mag(int32_t x){return x<0?(uint32_t)(-(int64_t)x):(uint32_t)x;}
 static int32_t oracle(int32_t a,int32_t b,int32_t c){uint32_t x=mag(a),y=mag(b),z=mag(c);int32_t r=a;uint32_t m=x;if(y>m){r=b;m=y;}if(z>m)r=c;return r;}

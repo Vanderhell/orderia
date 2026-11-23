@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_lookup_mirrored_i32.h"
 #include <assert.h>
 #include <stdint.h>

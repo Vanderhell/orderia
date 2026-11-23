@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "../include/pc_transition_max_gap_u32.h"
 #include <stdint.h>
 #include <stdio.h>

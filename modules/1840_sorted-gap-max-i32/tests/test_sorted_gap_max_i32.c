@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/sorted_gap_max_i32.h"
 #include <assert.h>
 #include <limits.h>

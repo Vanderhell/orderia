@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/second_max5.h"
+#include "pc_second_max5.h"
 static int32_t oracle(int32_t *v){for(int i=1;i<5;i++){int32_t x=v[i];int j=i;while(j>0&&v[j-1]>x){v[j]=v[j-1];--j;}v[j]=x;}return v[3];}
 static uint32_t state=0x928af031u;
 static uint32_t next(void){state^=state<<13;state^=state>>17;state^=state<<5;return state;}

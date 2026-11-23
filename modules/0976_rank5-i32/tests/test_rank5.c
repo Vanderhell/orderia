@@ -1,7 +1,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <limits.h>
-#include "../include/rank5.h"
+#include "pc_rank5.h"
 static uint32_t s=0x14f273a9u;static uint32_t next(void){s^=s<<13;s^=s>>17;s^=s<<5;return s;}
 static void oracle(int32_t*v,uint8_t*r){uint8_t ix[]={0,1,2,3,4};for(int i=1;i<5;i++){uint8_t z=ix[i];int j=i;while(j&&(v[ix[j-1]]>v[z]||(v[ix[j-1]]==v[z]&&ix[j-1]>z))){ix[j]=ix[j-1];j--;}ix[j]=z;}for(uint8_t i=0;i<5;i++)r[ix[i]]=i;}
 static int check(int32_t*v){uint8_t a[5],b[5];pc_rank5_i32_experiment(v[0],v[1],v[2],v[3],v[4],a);oracle(v,b);for(int i=0;i<5;i++)if(a[i]!=b[i])return 1;return 0;}

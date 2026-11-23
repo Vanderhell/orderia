@@ -1,5 +1,6 @@
 #include "sort2_i32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <limits.h>
 #include <stdint.h>
 
