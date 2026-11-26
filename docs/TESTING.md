@@ -33,3 +33,4 @@ ctest --test-dir build -C Debug --output-on-failure
 
 Passing direct-call checks and deterministic tests do not prove exhaustive correctness. Full independent mathematical contract review, current hardware verification, and sanitizer execution remain open.
 Direct C translation-unit integration was compiled and executed using `src/sort2_i32.c` alone. A whole-archive static link also passed. `nm` found 54 global definitions (53 public APIs plus the private rank helper), no duplicate names, and no `pc_`-prefixed exported definitions.
+- Exact final source commit `ba1e1d4a15b061bd5105cef9534481965e7f9c37`: GitHub Actions run [45804100698](https://github.com/Vanderhell/orderia/actions/runs/45804100698) has 8/8 jobs marked failed before starting. Check-run annotations explicitly cite account payment/spending-limit status; no remote workflow step or test executed.

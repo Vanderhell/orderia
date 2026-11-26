@@ -26,3 +26,4 @@
 - The complete independent contract review and cross-library ownership/integration audit remain open.
 - Direct one-module C99 source integration (`sort2_i32.c`) compiled and executed; whole-archive link passed.
 - Static archive symbol inspection found 54 definitions (53 public plus one private helper), zero duplicate definitions, and no exported `pc_` symbols.
+- Exact source commit `ba1e1d4a15b061bd5105cef9534481965e7f9c37`, Actions run `45804100698`: 8/8 jobs had no steps and were prevented from starting by the account payment/spending-limit restriction, confirmed from GitHub annotations. This is an execution blocker, not a remote test failure.
