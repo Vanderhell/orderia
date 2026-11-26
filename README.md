@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.svg" alt="Orderia"></p>
+﻿<p align="center"><img src="assets/banner.svg" alt="Orderia"></p>
 
 # Orderia
 
@@ -6,25 +6,26 @@ Ordering, sorting, rank, selection, and search helpers for small data sets.
 
 ## Capabilities
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+The library provides deterministic C99 operations for ordered values, small fixed-size data sets, sparse lookup tables, integer LUTs and polynomial analysis.
 
-- C99 implementation with caller-owned inputs, outputs, and state
-- Separate source translation units for selective integration
-- No required operating-system service or dynamic allocation
+- 53 implemented public functions in the `orderia_` namespace.
+- Caller-owned inputs and outputs; no required operating system or heap allocation.
+- Separate translation units and a namespaced CMake target for selective integration.
+- C and C++ compatible public headers.
 
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DORDERIA_BUILD_TESTS=ON -DORDERIA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+CMake consumers link `Orderia::Orderia` using `add_subdirectory()` or an installed `find_package(Orderia CONFIG REQUIRED)` package. For direct integration, include the selected `<orderia/...>` header and compile its corresponding source plus any documented private dependencies.
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/orderia/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+GCC, Clang and MSVC Debug/Release each pass 117/117 host CTest entries on the current productized source. Local ASan/UBSan remain **NOT RUN** because compatible runtimes are unavailable. ESP32-S3 current API-level validation is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM and stack are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md) for scope and evidence.
 
 ## Documentation
 

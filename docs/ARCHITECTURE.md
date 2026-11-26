@@ -1,20 +1,27 @@
-# Orderia Architecture and integration
+﻿# Orderia architecture and integration
 
-## Project layout
+## Layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/orderia/`: public, self-contained C99 headers.
+- `src/`: explicit production source list, including a private rank helper under `src/internal/`.
+- `tests/`: direct product API tests.
+- `modules/`: preserved original test and source snapshots for internal regression comparison. These are not installed or exposed as public headers.
+- `cmake/`: installed package configuration.
 
-## CMake integration
+The public namespace is `orderia_`. CMake aliases the static library as `Orderia::Orderia`; test-only legacy symbol mappings are scoped to preserved original module tests.
+
+## CMake consumption
 
 ```cmake
 add_subdirectory(path/to/orderia)
-target_link_libraries(your_target PRIVATE orderia)
+target_link_libraries(app PRIVATE Orderia::Orderia)
 ```
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+Install the package with CMake's install target, then consume it using:
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+```cmake
+find_package(Orderia CONFIG REQUIRED)
+target_link_libraries(app PRIVATE Orderia::Orderia)
+```
+
+Tests are excluded by default for consumers. Enable them explicitly with `-DORDERIA_BUILD_TESTS=ON`; strict target-local warnings are enabled by `ORDERIA_STRICT_WARNINGS`. For direct source integration, compile the required public source units and their private/support dependencies; `rank1_u64.c` additionally requires `mask_low_u64.c` and `src/internal/popcount_u64.c`.

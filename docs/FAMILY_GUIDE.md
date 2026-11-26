@@ -1,13 +1,21 @@
-# Orderia Family Guide
+﻿# Orderia functional guide
 
-Project focus: Sorting, searching, selection and ordered lookup.
+Orderia supplies small, deterministic operations for ordered data and bounded lookup. The public surface has 53 implemented functions in `include/orderia/`; one popcount routine used internally by rank operations is private and is not part of the public API.
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+## Sorting and order statistics
 
-## Catalog families
+The fixed-size sorting routines order small arrays or pairs. Selection and order-statistics routines produce extrema, positions, ranks, and top/bottom values. Tie behavior and input requirements are defined by each public header.
 
-- `general_helpers`: 52 candidate package(s).
+## Sorted data and lookup
 
-## Readiness
+Sorted-array helpers detect monotonicity, deduplicate values, count unique items, compute adjacent gaps, and find cells or endpoints. Lookup-table helpers support wrapped/mirrored indexing and sparse key search. Check each header for sortedness, index and capacity preconditions.
 
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+## Integer LUT and polynomial tools
+
+The LUT operations encode/decode adjacent deltas, calculate interpolation error, estimate piecewise error, and select adaptive knots. Polynomial utilities evaluate integer polynomials and report limited structural hints using checked intermediates. They return failure when documented limits or representable output ranges are exceeded.
+
+## Bit and Boolean utilities
+
+Rank/select, trailing-zero count, low-bit masks and transition-gap helpers operate on fixed-width words. The 2-of-4 and 3-of-4 voting functions provide deterministic Boolean aggregation.
+
+All buffers and outputs are caller-owned. See the [API reference](API_REFERENCE.md) for declarations, linked headers and direct-test locations.

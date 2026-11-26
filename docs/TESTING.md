@@ -1,34 +1,35 @@
-# Orderia Testing
+﻿# Orderia testing and audit status
 
-## Reproduce the strict C99 host checks
+## Public inventory
+
+- **53/53 implemented public APIs** are declared under `include/orderia/` and have a direct call in an enabled root or preserved module CTest source.
+- The earlier count of 54 included a popcount support declaration. That routine is now a private rank helper and is not installed as a public API.
+- Four preserved module tests target signed-offset functions not implemented by Orderia; they remain preserved but are not registered against this library.
+- Normalized comparison of original and migrated production bodies: **53/53 unchanged**, allowing for namespace/header renaming and the private popcount symbol rename. No algorithm change was made.
+
+## Executed host evidence
+
+- GCC 16.1.0 (MinGW x64), strict C99 warnings: Debug **117/117 PASS**, Release **117/117 PASS**.
+- Clang 22.1.8, `x86_64-w64-windows-gnu` target, strict warnings: Debug **117/117 PASS**, Release **117/117 PASS**.
+- MSVC 19.42.34444.0, strict warnings: Debug **117/117 PASS**, Release **117/117 PASS**.
+- Preserved module implementation compile target: PASS under GCC, Clang and MSVC in Debug/Release configurations.
+- Installed C and C++ `find_package(Orderia CONFIG REQUIRED)` consumers linked and executed successfully.
+- GCC ASan/UBSan: **NOT RUN**; available MinGW installation has no `libasan` or `libubsan` runtime.
+- Clang ASan/UBSan: **NOT RUN**; local ClangCL could not link the required compatible sanitizer runtime with the available CRT. These are not sanitizer passes.
+- ESP32-S3 current API revision: **HW NOT VERIFIED**. Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED**.
+- Exact-commit GitHub Actions: pending after push.
+
+All 53 public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises the 14 APIs that previously had no direct test call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release.
+
+## Reproduce
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake -S . -B build -DORDERIA_BUILD_TESTS=ON -DORDERIA_BUILD_ARCHIVED_TESTS=ON -DORDERIA_BUILD_MODULE_SOURCE_CHECKS=ON -DORDERIA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-release --config Release
-ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+## Limitations
 
-- GCC 16.1.0 Debug/Release: PASS (62 / 62 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (23 / 23 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 23.
-- Direct-call inventory: 23/54 names occur in root CTest source files; 39 have a direct call in preserved module test sources; 15 have no located direct call.
-
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
-
-## ESP32-S3 evidence
-
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
-
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `ORDERIA_ALL21_PASS` — 21 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+Passing direct-call checks and deterministic tests do not prove exhaustive correctness. Full independent mathematical contract review, current hardware verification, and sanitizer execution remain open.
+Direct C translation-unit integration was compiled and executed using `src/sort2_i32.c` alone. A whole-archive static link also passed. `nm` found 54 global definitions (53 public APIs plus the private rank helper), no duplicate names, and no `pc_`-prefixed exported definitions.

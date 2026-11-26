@@ -1,0 +1,13 @@
+# CMake and compiler output
+/build*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/Testing/
+
+# IDE files
+/.vs/
+*.suo
+*.user
+*.sln
+*.vcxproj*
