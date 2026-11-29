@@ -22,9 +22,9 @@
 ## Remaining validation
 
 - ASan/UBSan: **NOT RUN**. Local MinGW GCC lacks sanitizer libraries; the installed ClangCL sanitizer runtime did not link with the selected CRT.
-- Remote Actions for the final pushed commit: pending. Prior account billing restrictions blocked Actions from starting on other repositories.
+- Remote Actions for final commit `0abcd8b6ac2c2096695c4b7666008adecd542c22`: [run 46309954033](https://github.com/Vanderhell/orderia/actions/runs/46309954033), 8/8 jobs failed before steps. GitHub annotations report failed account payments or the spending limit; the remote tests are NOT RUN.
 - Current ESP32-S3, per-API timing, isolated flash/RAM and stack: **NOT VERIFIED / NOT MEASURED**.
 - The complete independent contract review and cross-library ownership/integration audit remain open.
 - Direct one-module C99 source integration (`sort2_i32.c`) compiled and executed; whole-archive link passed.
 - Static archive symbol inspection on the previous revision found 54 definitions (53 public plus one private helper), zero duplicate definitions, and no exported `pc_` symbols. The current symbol count is not yet remeasured after helper internalization.
-- Exact source commit `ba1e1d4a15b061bd5105cef9534481965e7f9c37`, Actions run `45804100698`: 8/8 jobs had no steps and were prevented from starting by the account payment/spending-limit restriction, confirmed from GitHub annotations. This is an execution blocker, not a remote test failure.
+- The current exact-commit run and its no-step account billing restriction are recorded above; an earlier no-step run is historical.

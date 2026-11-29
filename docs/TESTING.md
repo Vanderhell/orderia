@@ -16,7 +16,7 @@
 - GCC ASan/UBSan: **NOT RUN**; available MinGW installation has no `libasan` or `libubsan` runtime.
 - Clang ASan/UBSan: **NOT RUN**; local ClangCL could not link the required compatible sanitizer runtime with the available CRT. These are not sanitizer passes.
 - ESP32-S3 current API revision: **HW NOT VERIFIED**. Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED**.
-- Exact-commit GitHub Actions: pending after push.
+- Exact commit `0abcd8b6ac2c2096695c4b7666008adecd542c22`: workflow [46309954033](https://github.com/Vanderhell/orderia/actions/runs/46309954033) reports 8/8 jobs failed before any step started. GitHub annotations state account payments failed or the spending limit must be increased. Remote tests therefore did not execute; this is NOT RUN, not a code-test failure or pass.
 
 All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The current revision registers and passes 115 CTest tests in each of the six configurations above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed.
 
