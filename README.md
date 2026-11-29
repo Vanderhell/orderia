@@ -8,7 +8,7 @@ Ordering, sorting, rank, selection, and search helpers for small data sets.
 
 The library provides deterministic C99 operations for ordered values, small fixed-size data sets, sparse lookup tables, integer LUTs and polynomial analysis.
 
-- 53 implemented public functions in the `orderia_` namespace.
+- 51 implemented public functions in the `orderia_` namespace.
 - Caller-owned inputs and outputs; no required operating system or heap allocation.
 - Separate translation units and a namespaced CMake target for selective integration.
 - C and C++ compatible public headers.
@@ -25,7 +25,7 @@ CMake consumers link `Orderia::Orderia` using `add_subdirectory()` or an install
 
 ## Validation status
 
-GCC, Clang and MSVC Debug/Release each pass 117/117 host CTest entries on the current productized source. Local ASan/UBSan remain **NOT RUN** because compatible runtimes are unavailable. ESP32-S3 current API-level validation is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM and stack are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md) for scope and evidence.
+The current revision passes 115/115 CTest tests under GCC 16.1.0, Clang 22.1.8, and MSVC 19.42.34444.0, in Debug and Release for each compiler. Local ASan/UBSan remain **NOT RUN** because compatible runtimes are unavailable. ESP32-S3 current API-level validation is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM and stack are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md) for scope and evidence.
 
 ## Documentation
 

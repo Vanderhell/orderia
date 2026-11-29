@@ -1,6 +1,5 @@
 #include <orderia/poly_i32_shift_x.h>
-#include <orderia/checked_add_i64.h>
-#include <orderia/checked_mul_i64.h>
+#include "internal/checked_i64.h"
 #include <limits.h>
 
 bool orderia_poly_i32_shift_x(int32_t *coefficients, uint32_t count, int32_t offset)
@@ -13,8 +12,8 @@ bool orderia_poly_i32_shift_x(int32_t *coefficients, uint32_t count, int32_t off
         for (j = k; j > 0u; --j) {
             int64_t product, value;
             int64_t base = j == k ? coefficients[k] : translated[j];
-            if (!orderia_checked_mul_i64(translated[j-1u], offset, &product) ||
-                !orderia_checked_add_i64(product, base, &value)) return false;
+            if (!orderia_internal_checked_mul_i64(translated[j-1u], offset, &product) ||
+                !orderia_internal_checked_add_i64(product, base, &value)) return false;
             translated[j] = value;
         }
     }

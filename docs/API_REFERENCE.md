@@ -221,20 +221,6 @@
 
 ## Checked arithmetic and bit operations
 
-### `orderia_checked_add_i64`
-
-- **Declaration:** `bool orderia_checked_add_i64(int64_t a, int64_t b, int64_t *result);`
-- **Header:** [`checked_add_i64.h`](../include/orderia/checked_add_i64.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/missing_api_coverage.c`
-
-### `orderia_checked_mul_i64`
-
-- **Declaration:** `bool orderia_checked_mul_i64(int64_t a, int64_t b, int64_t *result);`
-- **Header:** [`checked_mul_i64.h`](../include/orderia/checked_mul_i64.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/missing_api_coverage.c`
-
 ### `orderia_ctz_u64`
 
 - **Declaration:** `uint32_t orderia_ctz_u64(uint64_t value);`

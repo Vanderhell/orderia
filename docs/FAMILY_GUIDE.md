@@ -1,6 +1,6 @@
 ﻿# Orderia functional guide
 
-Orderia supplies small, deterministic operations for ordered data and bounded lookup. The public surface has 53 implemented functions in `include/orderia/`; one popcount routine used internally by rank operations is private and is not part of the public API.
+Orderia supplies small, deterministic operations for ordered data and bounded lookup. The public surface has 51 implemented functions in `include/orderia/`. Checked 64-bit add/multiply helpers used by polynomial routines are private and are not part of the public API.
 
 ## Sorting and order statistics
 

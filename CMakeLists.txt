@@ -1,5 +1,5 @@
 ﻿cmake_minimum_required(VERSION 3.20)
-project(Orderia VERSION 0.1.0 LANGUAGES C)
+project(Orderia VERSION 0.2.0 LANGUAGES C)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(CheckLanguage)
@@ -22,8 +22,6 @@ set(ORDERIA_SOURCES
     src/ctz_u64.c
     src/dedup_sorted_i32.c
     src/farthest_of3_i32_experiment.c
-    src/checked_add_i64.c
-    src/checked_mul_i64.c
     src/is_monotonic_dec_i32_experiment.c
     src/is_strict_dec_i32_experiment.c
     src/is_strict_inc_i32_experiment.c
@@ -98,13 +96,13 @@ if(ORDERIA_BUILD_TESTS)
   file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp" "")
   foreach(header IN LISTS ORDERIA_PUBLIC_HEADERS)
     get_filename_component(stem "${header}" NAME_WE)
-    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/generated/header_${stem}.c" "#include <orderia/${stem}.h>int main(void) { return 0; }")
+    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/generated/header_${stem}.c" "#include <orderia/${stem}.h>\nint main(void) { return 0; }\n")
     add_executable("orderia_header_${stem}" "${CMAKE_CURRENT_BINARY_DIR}/generated/header_${stem}.c")
     target_link_libraries("orderia_header_${stem}" PRIVATE Orderia::Orderia)
     add_test(NAME "Orderia_header_${stem}" COMMAND "orderia_header_${stem}")
-    file(APPEND "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp" "#include <orderia/${stem}.h>")
+    file(APPEND "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp" "#include <orderia/${stem}.h>\n")
   endforeach()
-  file(APPEND "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp" "int main() { return 0; }")
+  file(APPEND "${CMAKE_CURRENT_BINARY_DIR}/generated/all_headers.cpp" "\nint main() { return 0; }\n")
   check_language(CXX)
   if(CMAKE_CXX_COMPILER)
     enable_language(CXX)
@@ -164,8 +162,6 @@ if(ORDERIA_BUILD_TESTS)
       pc_bottom2_i32_experiment=orderia_bottom2_i32_experiment
       pc_cell_max_index_u32=orderia_cell_max_index_u32
       pc_cell_min_index_u32=orderia_cell_min_index_u32
-      pc_checked_add_i64=orderia_checked_add_i64
-      pc_checked_mul_i64=orderia_checked_mul_i64
       pc_closest_of3_i32_experiment=orderia_closest_of3_i32_experiment
       pc_ctz_u64=orderia_ctz_u64
       pc_dedup_sorted_i32=orderia_dedup_sorted_i32

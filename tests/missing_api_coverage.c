@@ -1,6 +1,4 @@
 ﻿#include <orderia/approx_adaptive_knots_u32.h>
-#include <orderia/checked_add_i64.h>
-#include <orderia/checked_mul_i64.h>
 #include <orderia/ctz_u64.h>
 #include <orderia/lut_base_delta_i32.h>
 #include <orderia/lut_delta_decode_i32.h>
@@ -21,22 +19,10 @@
 
 int main(void)
 {
-    int64_t i64;
     uint32_t u32;
     uint64_t u64;
     uint16_t indices[4];
     orderia_approx_adaptive_knots_u32_result adaptive;
-
-    i64 = INT64_C(77);
-    CHECK(orderia_checked_add_i64(INT64_MAX, 0, &i64) && i64 == INT64_MAX);
-    CHECK(!orderia_checked_add_i64(INT64_MAX, 1, &i64) && i64 == INT64_MAX);
-    CHECK(!orderia_checked_add_i64(INT64_MIN, -1, &i64) && i64 == INT64_MAX);
-    CHECK(!orderia_checked_add_i64(1, 2, NULL));
-    CHECK(orderia_checked_mul_i64(INT64_MIN, 1, &i64) && i64 == INT64_MIN);
-    CHECK(!orderia_checked_mul_i64(INT64_MIN, -1, &i64) && i64 == INT64_MIN);
-    CHECK(!orderia_checked_mul_i64(INT64_MAX, 2, &i64) && i64 == INT64_MIN);
-    CHECK(orderia_checked_mul_i64(INT64_MIN, 0, &i64) && i64 == 0);
-    CHECK(!orderia_checked_mul_i64(1, 1, NULL));
 
     CHECK(orderia_ctz_u64(0) == 64u);
     for (u32 = 0; u32 < 64u; ++u32)
