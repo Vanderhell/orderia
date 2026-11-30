@@ -1,0 +1,17 @@
+#ifndef ORDERIA_SECOND_MIN5_I32_H
+#define ORDERIA_SECOND_MIN5_I32_H
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Return the second value in ascending order, counting duplicate inputs as
+ * separate elements. */
+int32_t orderia_second_min5_i32(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* ORDERIA_SECOND_MIN5_I32_H */

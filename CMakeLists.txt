@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 project(Orderia VERSION 0.2.0 LANGUAGES C)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -11,20 +11,20 @@ option(ORDERIA_BUILD_MODULE_SOURCE_CHECKS "Compile preserved module implementati
 
 set(ORDERIA_SOURCES
     src/approx_adaptive_knots_u32.c
-    src/argmax3_i32_experiment.c
-    src/argmax5_i32_experiment.c
-    src/argmin3_i32_experiment.c
-    src/argmin5_i32_experiment.c
-    src/bottom2_i32_experiment.c
+    src/argmax3_i32.c
+    src/argmax5_i32.c
+    src/argmin3_i32.c
+    src/argmin5_i32.c
+    src/bottom2_i32.c
     src/cell_max_index_u32.c
     src/cell_min_index_u32.c
-    src/closest_of3_i32_experiment.c
+    src/closest_of3_i32.c
     src/ctz_u64.c
     src/dedup_sorted_i32.c
-    src/farthest_of3_i32_experiment.c
-    src/is_monotonic_dec_i32_experiment.c
-    src/is_strict_dec_i32_experiment.c
-    src/is_strict_inc_i32_experiment.c
+    src/farthest_of3_i32.c
+    src/is_monotonic_dec_i32.c
+    src/is_strict_dec_i32.c
+    src/is_strict_inc_i32.c
     src/lookup_mirrored_i32.c
     src/lookup_wrapped_i32.c
     src/lut_base_delta_i32.c
@@ -46,17 +46,17 @@ set(ORDERIA_SOURCES
     src/poly_i32_symmetry_hint.c
     src/poly_i32_vertex_hint.c
     src/rank1_u64.c
-    src/rank3_i32_experiment.c
-    src/rank5_i32_experiment.c
-    src/second_max5_i32_experiment.c
-    src/second_min5_i32_experiment.c
-    src/select_k_small_i32_experiment.c
+    src/rank3_i32.c
+    src/rank5_i32.c
+    src/second_max5_i32.c
+    src/second_min5_i32.c
+    src/select_k_small_i32.c
     src/select1_u64.c
     src/sort_network8_i32.c
     src/sort2_i32.c
     src/sorted_gap_max_i32.c
     src/internal/popcount_u64.c
-    src/top2_i32_experiment.c
+    src/top2_i32.c
     src/transition_max_gap_u32.c
     src/transition_min_gap_u32.c
     src/unique_sorted_count_i32.c
@@ -156,20 +156,20 @@ if(ORDERIA_BUILD_TESTS)
   if(ORDERIA_BUILD_ARCHIVED_TESTS)
     set(ORDERIA_API_DEFINITIONS
       pc_approx_adaptive_knots_u32=orderia_approx_adaptive_knots_u32
-      pc_argmax3_i32_experiment=orderia_argmax3_i32_experiment
-      pc_argmax5_i32_experiment=orderia_argmax5_i32_experiment
-      pc_argmin3_i32_experiment=orderia_argmin3_i32_experiment
-      pc_argmin5_i32_experiment=orderia_argmin5_i32_experiment
-      pc_bottom2_i32_experiment=orderia_bottom2_i32_experiment
+      pc_argmax3_i32_experiment=orderia_argmax3_i32
+      pc_argmax5_i32_experiment=orderia_argmax5_i32
+      pc_argmin3_i32_experiment=orderia_argmin3_i32
+      pc_argmin5_i32_experiment=orderia_argmin5_i32
+      pc_bottom2_i32_experiment=orderia_bottom2_i32
       pc_cell_max_index_u32=orderia_cell_max_index_u32
       pc_cell_min_index_u32=orderia_cell_min_index_u32
-      pc_closest_of3_i32_experiment=orderia_closest_of3_i32_experiment
+      pc_closest_of3_i32_experiment=orderia_closest_of3_i32
       pc_ctz_u64=orderia_ctz_u64
       pc_dedup_sorted_i32=orderia_dedup_sorted_i32
-      pc_farthest_of3_i32_experiment=orderia_farthest_of3_i32_experiment
-      pc_is_monotonic_dec_i32_experiment=orderia_is_monotonic_dec_i32_experiment
-      pc_is_strict_dec_i32_experiment=orderia_is_strict_dec_i32_experiment
-      pc_is_strict_inc_i32_experiment=orderia_is_strict_inc_i32_experiment
+      pc_farthest_of3_i32_experiment=orderia_farthest_of3_i32
+      pc_is_monotonic_dec_i32_experiment=orderia_is_monotonic_dec_i32
+      pc_is_strict_dec_i32_experiment=orderia_is_strict_dec_i32
+      pc_is_strict_inc_i32_experiment=orderia_is_strict_inc_i32
       pc_lookup_mirrored_i32=orderia_lookup_mirrored_i32
       pc_lookup_wrapped_i32=orderia_lookup_wrapped_i32
       pc_lut_base_delta_i32=orderia_lut_base_delta_i32
@@ -191,16 +191,16 @@ if(ORDERIA_BUILD_TESTS)
       pc_poly_i32_symmetry_hint=orderia_poly_i32_symmetry_hint
       pc_poly_i32_vertex_hint=orderia_poly_i32_vertex_hint
       pc_rank1_u64=orderia_rank1_u64
-      pc_rank3_i32_experiment=orderia_rank3_i32_experiment
-      pc_rank5_i32_experiment=orderia_rank5_i32_experiment
-      pc_second_max5_i32_experiment=orderia_second_max5_i32_experiment
-      pc_second_min5_i32_experiment=orderia_second_min5_i32_experiment
+      pc_rank3_i32_experiment=orderia_rank3_i32
+      pc_rank5_i32_experiment=orderia_rank5_i32
+      pc_second_max5_i32_experiment=orderia_second_max5_i32
+      pc_second_min5_i32_experiment=orderia_second_min5_i32
       pc_select1_u64=orderia_select1_u64
-      pc_select_k_small_i32_experiment=orderia_select_k_small_i32_experiment
+      pc_select_k_small_i32_experiment=orderia_select_k_small_i32
       pc_sort2_i32=orderia_sort2_i32
       pc_sort_network8_i32=orderia_sort_network8_i32
       pc_sorted_gap_max_i32=orderia_sorted_gap_max_i32
-      pc_top2_i32_experiment=orderia_top2_i32_experiment
+      pc_top2_i32_experiment=orderia_top2_i32
       pc_transition_max_gap_u32=orderia_transition_max_gap_u32
       pc_transition_min_gap_u32=orderia_transition_min_gap_u32
       pc_unique_sorted_count_i32=orderia_unique_sorted_count_i32

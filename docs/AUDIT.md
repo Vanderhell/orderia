@@ -1,4 +1,4 @@
-﻿# Orderia audit register
+# Orderia audit register
 
 ## Verified migration work
 
@@ -12,10 +12,19 @@
 - C and C++ package consumers using installed `Orderia::Orderia` target: PASS.
 - Preserved module implementation sources compile under all three host compilers.
 
+## Public API naming migration (2026-11-30)
+
+- Removed the historical `_experiment` suffix from 16 public function names and their header/source filenames after each operation gained an enabled independent direct test. The rename changes source-level identifiers and include paths; function behavior and implementation bodies are unchanged. No release tag existed before this pre-release migration.
+- Preserved oracle sources still use their original `pc_*_experiment` names. CMake maps those identifiers to the new `orderia_*` symbols only for archived test targets; the installed headers and library do not expose the old names.
+- GCC 16.1.0, strict warnings, C99 production and tests, archived oracle tests enabled: Debug **120/120 CTest PASS**, Release **120/120 CTest PASS**.
+- Installed Release package was consumed using `find_package(Orderia CONFIG REQUIRED)` from separate C and C++ projects; both linked and ran (**2/2 PASS**). All installed headers use the new names. Archive symbol scan found no `orderia_*_experiment` exports.
+- This change was not run through Clang/MSVC or sanitizers. Remote Actions were not queried or run, consistent with the current instruction to leave Actions untouched. Hardware and performance measurements are unchanged and remain unavailable for this revision.
+
 ## Confirmed productization issues addressed
 
 - Added direct maintained differential coverage and public-header contracts for fixed-arity argmin/argmax (3 and 5 inputs). Strict GCC 16.1.0 C99 Debug and Release targeted CTest: **1/1 PASS** each. The independent scan oracle preserves first-index tie behavior; full API signatures and production algorithms were unchanged.
 - Added `tests/selection_family_differential.c` for closest/farthest magnitude selection, rank3/rank5, second min/max, top2/bottom2, and k-th selection. Independent references use unsigned magnitudes, stable pairwise ranks, and insertion-sorted arrays. Boundary tuples, `INT32_MIN`/`INT32_MAX`, ties, invalid parameters, output preservation, and 100,000 deterministic full-width tuples pass. Added accurate contracts for these APIs and ten sequence/table/transition APIs after checking their implementations. Full strict GCC 16.1.0 C99 Debug and Release CTest: **119/119 PASS** each. No production code changed.
+- Added direct independent pairwise reference coverage for the final three monotonic predicates. This closes the maintained test gap across the 16 functions whose `_experiment` suffix is being removed after direct independent validation; GCC 16.1.0 strict C99 Debug and Release full-suite verification passed 120/120 CTest tests in each configuration after the migration.
 
 - Public APIs use library-namespaced headers.
 - The private popcount dependency used by rank was moved behind an internal header; the algorithm body was retained.

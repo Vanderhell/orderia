@@ -1,0 +1,17 @@
+#ifndef ORDERIA_CLOSEST_OF3_I32_H
+#define ORDERIA_CLOSEST_OF3_I32_H
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Return the input with smallest absolute magnitude, preserving the first
+ * input on ties. The magnitude of INT32_MIN is handled as 2^31. */
+int32_t orderia_closest_of3_i32(int32_t a,int32_t b,int32_t c);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* ORDERIA_CLOSEST_OF3_I32_H */

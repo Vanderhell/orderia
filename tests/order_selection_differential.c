@@ -2,10 +2,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <orderia/argmax3_i32_experiment.h>
-#include <orderia/argmax5_i32_experiment.h>
-#include <orderia/argmin3_i32_experiment.h>
-#include <orderia/argmin5_i32_experiment.h>
+#include <orderia/argmax3_i32.h>
+#include <orderia/argmax5_i32.h>
+#include <orderia/argmin3_i32.h>
+#include <orderia/argmin5_i32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 
@@ -34,18 +34,18 @@ static uint8_t first_extreme_index(const int32_t *values, size_t count, int want
 
 static int check3(const int32_t *v)
 {
-    CHECK(orderia_argmax3_i32_experiment(v[0], v[1], v[2]) ==
+    CHECK(orderia_argmax3_i32(v[0], v[1], v[2]) ==
           first_extreme_index(v, 3u, 1));
-    CHECK(orderia_argmin3_i32_experiment(v[0], v[1], v[2]) ==
+    CHECK(orderia_argmin3_i32(v[0], v[1], v[2]) ==
           first_extreme_index(v, 3u, 0));
     return 0;
 }
 
 static int check5(const int32_t *v)
 {
-    CHECK(orderia_argmax5_i32_experiment(v[0], v[1], v[2], v[3], v[4]) ==
+    CHECK(orderia_argmax5_i32(v[0], v[1], v[2], v[3], v[4]) ==
           first_extreme_index(v, 5u, 1));
-    CHECK(orderia_argmin5_i32_experiment(v[0], v[1], v[2], v[3], v[4]) ==
+    CHECK(orderia_argmin5_i32(v[0], v[1], v[2], v[3], v[4]) ==
           first_extreme_index(v, 5u, 0));
     return 0;
 }

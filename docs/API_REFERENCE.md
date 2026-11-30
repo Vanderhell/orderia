@@ -1,49 +1,49 @@
-### `orderia_argmax3_i32_experiment`
+### `orderia_argmax3_i32`
 
-- **Declaration:** `uint8_t orderia_argmax3_i32_experiment(int32_t a,int32_t b,int32_t c);`
-- **Header:** [`argmax3_i32_experiment.h`](../include/orderia/argmax3_i32_experiment.h)
+- **Declaration:** `uint8_t orderia_argmax3_i32(int32_t a,int32_t b,int32_t c);`
+- **Header:** [`argmax3_i32.h`](../include/orderia/argmax3_i32.h)
 - **Header contract:** Accepts any three `int32_t` values and returns the zero-based index of the maximum; ties select the lowest index. Result is 0..2.
 - **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0970_argmax3-i32/tests/test_argmax3.c`
 
-### `orderia_argmax5_i32_experiment`
+### `orderia_argmax5_i32`
 
-- **Declaration:** `uint8_t orderia_argmax5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
-- **Header:** [`argmax5_i32_experiment.h`](../include/orderia/argmax5_i32_experiment.h)
+- **Declaration:** `uint8_t orderia_argmax5_i32(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
+- **Header:** [`argmax5_i32.h`](../include/orderia/argmax5_i32.h)
 - **Header contract:** Accepts any five `int32_t` values and returns the zero-based index of the maximum; ties select the lowest index. Result is 0..4.
 - **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0972_argmax5-i32/tests/test_argmax5.c`
 
-### `orderia_argmin3_i32_experiment`
+### `orderia_argmin3_i32`
 
-- **Declaration:** `uint8_t orderia_argmin3_i32_experiment(int32_t a,int32_t b,int32_t c);`
-- **Header:** [`argmin3_i32_experiment.h`](../include/orderia/argmin3_i32_experiment.h)
+- **Declaration:** `uint8_t orderia_argmin3_i32(int32_t a,int32_t b,int32_t c);`
+- **Header:** [`argmin3_i32.h`](../include/orderia/argmin3_i32.h)
 - **Header contract:** Accepts any three `int32_t` values and returns the zero-based index of the minimum; ties select the lowest index. Result is 0..2.
 - **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0969_argmin3-i32/tests/test_argmin3.c`
 
-### `orderia_argmin5_i32_experiment`
+### `orderia_argmin5_i32`
 
-- **Declaration:** `uint8_t orderia_argmin5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
-- **Header:** [`argmin5_i32_experiment.h`](../include/orderia/argmin5_i32_experiment.h)
+- **Declaration:** `uint8_t orderia_argmin5_i32(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
+- **Header:** [`argmin5_i32.h`](../include/orderia/argmin5_i32.h)
 - **Header contract:** Accepts any five `int32_t` values and returns the zero-based index of the minimum; ties select the lowest index. Result is 0..4.
 - **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0971_argmin5-i32/tests/test_argmin5.c`
 
-### `orderia_bottom2_i32_experiment`
+### `orderia_bottom2_i32`
 
-- **Declaration:** `bool orderia_bottom2_i32_experiment(const int32_t *values,size_t count,int32_t *smallest,int32_t *second_smallest);`
-- **Header:** [`bottom2_i32_experiment.h`](../include/orderia/bottom2_i32_experiment.h)
+- **Declaration:** `bool orderia_bottom2_i32(const int32_t *values,size_t count,int32_t *smallest,int32_t *second_smallest);`
+- **Header:** [`bottom2_i32.h`](../include/orderia/bottom2_i32.h)
 - **Header contract:** Requires non-NULL input, count>=2, and two distinct non-NULL output pointers. Writes the two smallest values, counting duplicates separately; invalid inputs fail without writing either output.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0974_bottom2-i32/tests/test_bottom2.c`
 
-### `orderia_closest_of3_i32_experiment`
+### `orderia_closest_of3_i32`
 
-- **Declaration:** `int32_t orderia_closest_of3_i32_experiment(int32_t a,int32_t b,int32_t c);`
-- **Header:** [`closest_of3_i32_experiment.h`](../include/orderia/closest_of3_i32_experiment.h)
+- **Declaration:** `int32_t orderia_closest_of3_i32(int32_t a,int32_t b,int32_t c);`
+- **Header:** [`closest_of3_i32.h`](../include/orderia/closest_of3_i32.h)
 - **Header contract:** Returns the input with smallest absolute magnitude, preserving the first input on ties. The magnitude of INT32_MIN is handled as 2^31.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0978_closest-of3-i32/tests/test_closest3.c`
 
-### `orderia_farthest_of3_i32_experiment`
+### `orderia_farthest_of3_i32`
 
-- **Declaration:** `int32_t orderia_farthest_of3_i32_experiment(int32_t a,int32_t b,int32_t c);`
-- **Header:** [`farthest_of3_i32_experiment.h`](../include/orderia/farthest_of3_i32_experiment.h)
+- **Declaration:** `int32_t orderia_farthest_of3_i32(int32_t a,int32_t b,int32_t c);`
+- **Header:** [`farthest_of3_i32.h`](../include/orderia/farthest_of3_i32.h)
 - **Header contract:** Returns the input with largest absolute magnitude, preserving the first input on ties. The magnitude of INT32_MIN is handled as 2^31.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0979_farthest-of3-i32/tests/test_farthest3.c`
 
@@ -54,31 +54,31 @@
 - **Header contract:** Count set bits in inclusive prefix [0,bit_index]; reject invalid inputs.
 - **Direct test:** `tests/rank1_u64_test.c`, `tests/oracle/legacy_modules/4298_rank1-u64/tests/test.c`
 
-### `orderia_rank3_i32_experiment`
+### `orderia_rank3_i32`
 
-- **Declaration:** `void orderia_rank3_i32_experiment(int32_t a,int32_t b,int32_t c,uint8_t ranks[3]);`
-- **Header:** [`rank3_i32_experiment.h`](../include/orderia/rank3_i32_experiment.h)
+- **Declaration:** `void orderia_rank3_i32(int32_t a,int32_t b,int32_t c,uint8_t ranks[3]);`
+- **Header:** [`rank3_i32.h`](../include/orderia/rank3_i32.h)
 - **Header contract:** Assigns zero-based ascending ranks, breaking equal-value ties by input position. ranks must point to three writable bytes.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0975_rank3-i32/tests/test_rank3.c`
 
-### `orderia_rank5_i32_experiment`
+### `orderia_rank5_i32`
 
-- **Declaration:** `void orderia_rank5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e,uint8_t ranks[5]);`
-- **Header:** [`rank5_i32_experiment.h`](../include/orderia/rank5_i32_experiment.h)
+- **Declaration:** `void orderia_rank5_i32(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e,uint8_t ranks[5]);`
+- **Header:** [`rank5_i32.h`](../include/orderia/rank5_i32.h)
 - **Header contract:** Assigns zero-based ascending ranks, breaking equal-value ties by input position. ranks must point to five writable bytes.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0976_rank5-i32/tests/test_rank5.c`
 
-### `orderia_second_max5_i32_experiment`
+### `orderia_second_max5_i32`
 
-- **Declaration:** `int32_t orderia_second_max5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
-- **Header:** [`second_max5_i32_experiment.h`](../include/orderia/second_max5_i32_experiment.h)
+- **Declaration:** `int32_t orderia_second_max5_i32(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
+- **Header:** [`second_max5_i32.h`](../include/orderia/second_max5_i32.h)
 - **Header contract:** Returns the second element in descending order of five inputs, counting duplicates as separate elements. All int32_t values are accepted.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0968_second-max5-i32/tests/test_second_max5.c`
 
-### `orderia_second_min5_i32_experiment`
+### `orderia_second_min5_i32`
 
-- **Declaration:** `int32_t orderia_second_min5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
-- **Header:** [`second_min5_i32_experiment.h`](../include/orderia/second_min5_i32_experiment.h)
+- **Declaration:** `int32_t orderia_second_min5_i32(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
+- **Header:** [`second_min5_i32.h`](../include/orderia/second_min5_i32.h)
 - **Header contract:** Returns the second element in ascending order of five inputs, counting duplicates as separate elements. All int32_t values are accepted.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0967_second-min5-i32/tests/test_second_min5.c`
 
@@ -89,17 +89,17 @@
 - **Header contract:** Select zero-based ordinal set bit from LSB; failure leaves bit_index unchanged.
 - **Direct test:** `tests/select1_u64_test.c`, `tests/oracle/legacy_modules/4299_select1-u64/tests/test.c`
 
-### `orderia_select_k_small_i32_experiment`
+### `orderia_select_k_small_i32`
 
-- **Declaration:** `bool orderia_select_k_small_i32_experiment(const int32_t *values,size_t count,size_t k,int32_t *selected);`
-- **Header:** [`select_k_small_i32_experiment.h`](../include/orderia/select_k_small_i32_experiment.h)
+- **Declaration:** `bool orderia_select_k_small_i32(const int32_t *values,size_t count,size_t k,int32_t *selected);`
+- **Header:** [`select_k_small_i32.h`](../include/orderia/select_k_small_i32.h)
 - **Header contract:** Selects the zero-based k-th value in ascending order. Requires non-NULL input/output, count>0 and k<count; equal values are ordered by input position. Invalid parameters fail without writing output.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0977_select-k-small-i32/tests/test_select_k.c`
 
-### `orderia_top2_i32_experiment`
+### `orderia_top2_i32`
 
-- **Declaration:** `bool orderia_top2_i32_experiment(const int32_t *values,size_t count,int32_t *largest,int32_t *second_largest);`
-- **Header:** [`top2_i32_experiment.h`](../include/orderia/top2_i32_experiment.h)
+- **Declaration:** `bool orderia_top2_i32(const int32_t *values,size_t count,int32_t *largest,int32_t *second_largest);`
+- **Header:** [`top2_i32.h`](../include/orderia/top2_i32.h)
 - **Header contract:** Requires non-NULL input, count>=2, and two distinct non-NULL output pointers. Writes the two largest values, counting duplicates separately; invalid inputs fail without writing either output.
 - **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0973_top2-i32/tests/test_top2.c`
 
@@ -351,26 +351,26 @@ All pointers, arrays, and state are supplied and owned by the caller. See each l
 - **Contract:** See the public header for its preconditions and return semantics.
 - **Direct test:** `tests/cell_min_index_u32_test.c`, `tests/oracle/legacy_modules/1516_cell-min-index-u32/tests/test.c`
 
-### `orderia_is_monotonic_dec_i32_experiment`
+### `orderia_is_monotonic_dec_i32`
 
-- **Declaration:** `bool orderia_is_monotonic_dec_i32_experiment(const int32_t *values,size_t count);`
-- **Header:** [`is_monotonic_dec_i32_experiment.h`](../include/orderia/is_monotonic_dec_i32_experiment.h)
-- **Contract:** See the public header for its preconditions and return semantics.
-- **Direct test:** `tests/oracle/legacy_modules/1102_is-monotonic-dec-i32/tests/test_monotonic_dec.c`
+- **Declaration:** `bool orderia_is_monotonic_dec_i32(const int32_t *values,size_t count);`
+- **Header:** [`is_monotonic_dec_i32.h`](../include/orderia/is_monotonic_dec_i32.h)
+- **Contract:** Returns true for nonincreasing values. NULL input is valid only when count=0; empty and one-element sequences return true.
+- **Direct test:** `tests/monotonic_differential.c`; preserved oracle test: `tests/oracle/legacy_modules/1102_is-monotonic-dec-i32/tests/test_monotonic_dec.c`.
 
-### `orderia_is_strict_dec_i32_experiment`
+### `orderia_is_strict_dec_i32`
 
-- **Declaration:** `bool orderia_is_strict_dec_i32_experiment(const int32_t *values, size_t count);`
-- **Header:** [`is_strict_dec_i32_experiment.h`](../include/orderia/is_strict_dec_i32_experiment.h)
-- **Contract:** See the public header for its preconditions and return semantics.
-- **Direct test:** `tests/oracle/legacy_modules/1104_is-strict-dec-i32/tests/test_strict_dec.c`
+- **Declaration:** `bool orderia_is_strict_dec_i32(const int32_t *values, size_t count);`
+- **Header:** [`is_strict_dec_i32.h`](../include/orderia/is_strict_dec_i32.h)
+- **Contract:** Returns true for strictly decreasing values. NULL input is valid only when count=0; empty and one-element sequences return true.
+- **Direct test:** `tests/monotonic_differential.c`; preserved oracle test: `tests/oracle/legacy_modules/1104_is-strict-dec-i32/tests/test_strict_dec.c`.
 
-### `orderia_is_strict_inc_i32_experiment`
+### `orderia_is_strict_inc_i32`
 
-- **Declaration:** `bool orderia_is_strict_inc_i32_experiment(const int32_t *values, size_t count);`
-- **Header:** [`is_strict_inc_i32_experiment.h`](../include/orderia/is_strict_inc_i32_experiment.h)
-- **Contract:** See the public header for its preconditions and return semantics.
-- **Direct test:** `tests/oracle/legacy_modules/1103_is-strict-inc-i32/tests/test_strict_inc.c`
+- **Declaration:** `bool orderia_is_strict_inc_i32(const int32_t *values, size_t count);`
+- **Header:** [`is_strict_inc_i32.h`](../include/orderia/is_strict_inc_i32.h)
+- **Contract:** Returns true for strictly increasing values. NULL input is valid only when count=0; empty and one-element sequences return true.
+- **Direct test:** `tests/monotonic_differential.c`; preserved oracle test: `tests/oracle/legacy_modules/1103_is-strict-inc-i32/tests/test_strict_inc.c`.
 
 ### `orderia_nearest_endpoint_i32`
 
