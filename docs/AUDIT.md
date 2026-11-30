@@ -24,6 +24,7 @@
 
 - ASan/UBSan: **NOT RUN**. Local MinGW GCC lacks sanitizer libraries; the installed ClangCL sanitizer runtime did not link with the selected CRT.
 - Remote Actions for final commit `0abcd8b6ac2c2096695c4b7666008adecd542c22`: [run 46309954033](https://github.com/Vanderhell/orderia/actions/runs/46309954033), 8/8 jobs failed before steps. GitHub annotations report failed account payments or the spending limit; the remote tests are NOT RUN.
+- Archive-relocation commit `07853744ebaf7508459c90a3ab0294837c3a05e1`: [run 46382796574](https://github.com/Vanderhell/orderia/actions/runs/46382796574), all eight jobs were again blocked before steps for the same billing/spending restriction. Remote validation remains BLOCKED / NOT RUN.
 - Current ESP32-S3, per-API timing, isolated flash/RAM and stack: **NOT VERIFIED / NOT MEASURED**.
 - The complete independent contract review and cross-library ownership/integration audit remain open.
 - Direct one-module C99 source integration (`sort2_i32.c`) compiled and executed; whole-archive link passed.
