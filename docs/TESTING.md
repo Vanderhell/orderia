@@ -12,7 +12,7 @@
 
 - After moving the preserved module tree, GCC 16.1.0 (MinGW x64), Clang 22.1.8 (GNU Windows target), and MSVC 19.42.34444.0 each passed Debug and Release: **115/115 CTest tests** in every configuration (2026-11-30).
 - Preserved module implementation compile target: PASS under GCC, Clang and MSVC in Debug/Release configurations.
-- All 52 legacy packages (185 files) are preserved under `tests/oracle/legacy_modules/` and SHA-256 match the internal PrimitiveCore archive (185/185). This tree is excluded from installed interfaces.
+- All 52 legacy packages (185 files) are preserved under `tests/oracle/legacy_modules/` and were SHA-256 verified at relocation (185/185). This tree is excluded from installed interfaces.
 - Installed C and C++ `find_package(Orderia CONFIG REQUIRED)` consumers linked and executed successfully.
 - GCC ASan/UBSan: **NOT RUN**; available MinGW installation has no `libasan` or `libubsan` runtime.
 - Clang ASan/UBSan: **NOT RUN**; local ClangCL could not link the required compatible sanitizer runtime with the available CRT. These are not sanitizer passes.

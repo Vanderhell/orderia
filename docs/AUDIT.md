@@ -8,13 +8,13 @@
 - Normalized comparison against the pre-migration revision: **51/51 primary public implementations unchanged** after namespace/header migration and helper internalization.
 - Direct test-call scan: **51/51 current public APIs**.
 - GCC 16.1.0 (MinGW x64), Clang 22.1.8 (GNU Windows target), and MSVC 19.42.34444.0: Debug and Release each **115/115 CTest PASS** on the current revision.
-- Following relocation of 52 historical module packages (185 files) into `tests/oracle/legacy_modules/`, every file matches the internal PrimitiveCore archive by SHA-256; the archive is not installed.
+- Following relocation of 52 historical module packages (185 files) into `tests/oracle/legacy_modules/`, every file matched the preserved archive by SHA-256; the archive is not installed.
 - C and C++ package consumers using installed `Orderia::Orderia` target: PASS.
 - Preserved module implementation sources compile under all three host compilers.
 
 ## Confirmed productization issues addressed
 
-- Historical flat/`roundmath` declarations were replaced by library-namespaced public headers.
+- Public APIs use library-namespaced headers.
 - The private popcount dependency used by rank was moved behind an internal header; the algorithm body was retained.
 - CMake now uses unique `ORDERIA_*` options, explicit production sources, `Orderia::Orderia`, target-local strict flags, install/export rules and `find_package()` configuration.
 - Four archived signed-offset tests refer to functions outside Orderia's implemented API and are not incorrectly linked or counted.
