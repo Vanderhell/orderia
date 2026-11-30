@@ -1,4 +1,4 @@
-﻿# Orderia testing and audit status
+# Orderia testing and audit status
 
 ## Public inventory
 
@@ -20,7 +20,7 @@
 - Exact commit `0abcd8b6ac2c2096695c4b7666008adecd542c22`: workflow [46309954033](https://github.com/Vanderhell/orderia/actions/runs/46309954033) reports 8/8 jobs failed before any step started. GitHub annotations state account payments failed or the spending limit must be increased. Remote tests therefore did not execute; this is NOT RUN, not a code-test failure or pass.
 - Archive-relocation commit `07853744ebaf7508459c90a3ab0294837c3a05e1`: workflow [46382796574](https://github.com/Vanderhell/orderia/actions/runs/46382796574) likewise has all eight jobs blocked before the first step by account billing/spending enforcement. Remote validation of this change is **BLOCKED / NOT RUN**.
 
-All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The post-relocation revision registers and passes 115 CTest tests in each of the six configurations above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed.
+All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The pre-differential post-relocation revision registered and passed 115 CTest tests in each of the six configurations above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed.
 
 ## Reproduce
 
@@ -39,4 +39,4 @@ Direct C translation-unit integration was compiled and executed using `src/sort2
 
 ## Linear lookup error differential coverage
 
-The direct orderia_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the same exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; the result is compared exactly. GCC 16.1.0 strict C99 Release CTest passed. The complete current Release CTest suite passed 116/116.
+The direct orderia_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; results are compared exactly. GCC 16.1.0 strict C99 Release CTest passed 116/116. GitHub Actions run 46441905419 failed all eight jobs before any job step started; this run executed no tests and is NOT RUN remotely.
