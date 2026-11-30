@@ -8,6 +8,7 @@
 - Normalized comparison against the pre-migration revision: **51/51 primary public implementations unchanged** after namespace/header migration and helper internalization.
 - Direct test-call scan: **51/51 current public APIs**.
 - GCC 16.1.0 (MinGW x64), Clang 22.1.8 (GNU Windows target), and MSVC 19.42.34444.0: Debug and Release each **115/115 CTest PASS** on the current revision.
+- Following relocation of 52 historical module packages (185 files) into `tests/oracle/legacy_modules/`, every file matches the internal PrimitiveCore archive by SHA-256; the archive is not installed.
 - C and C++ package consumers using installed `Orderia::Orderia` target: PASS.
 - Preserved module implementation sources compile under all three host compilers.
 

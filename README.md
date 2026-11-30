@@ -25,7 +25,7 @@ CMake consumers link `Orderia::Orderia` using `add_subdirectory()` or an install
 
 ## Validation status
 
-The current revision passes 115/115 CTest tests under GCC 16.1.0, Clang 22.1.8, and MSVC 19.42.34444.0, in Debug and Release for each compiler. Local ASan/UBSan remain **NOT RUN** because compatible runtimes are unavailable. The current GitHub Actions workflow did not execute because GitHub blocked job startup for an account payment/spending-limit restriction; remote CI is **NOT RUN**. ESP32-S3 current API-level validation is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM and stack are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md) for scope and evidence.
+After relocating the preserved module archive to `tests/oracle/legacy_modules/`, the current local revision passes 115/115 CTest tests under GCC 16.1.0, Clang 22.1.8, and MSVC 19.42.34444.0 in Debug and Release for each compiler. Local ASan/UBSan remain **NOT RUN** because compatible runtimes are unavailable. GitHub Actions for this exact commit is pending push; the prior workflow was blocked before job start for an account payment/spending-limit restriction. ESP32-S3 current API-level validation is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM and stack are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md) for scope and evidence.
 
 ## Documentation
 

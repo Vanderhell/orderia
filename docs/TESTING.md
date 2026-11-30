@@ -10,15 +10,16 @@
 
 ## Executed host evidence
 
-- GCC 16.1.0 (MinGW x64), Clang 22.1.8 (GNU Windows target), and MSVC 19.42.34444.0 each passed Debug and Release: **115/115 CTest tests** in every configuration on the current revision.
+- After moving the preserved module tree, GCC 16.1.0 (MinGW x64), Clang 22.1.8 (GNU Windows target), and MSVC 19.42.34444.0 each passed Debug and Release: **115/115 CTest tests** in every configuration (2026-11-30).
 - Preserved module implementation compile target: PASS under GCC, Clang and MSVC in Debug/Release configurations.
+- All 52 legacy packages (185 files) are preserved under `tests/oracle/legacy_modules/` and SHA-256 match the internal PrimitiveCore archive (185/185). This tree is excluded from installed interfaces.
 - Installed C and C++ `find_package(Orderia CONFIG REQUIRED)` consumers linked and executed successfully.
 - GCC ASan/UBSan: **NOT RUN**; available MinGW installation has no `libasan` or `libubsan` runtime.
 - Clang ASan/UBSan: **NOT RUN**; local ClangCL could not link the required compatible sanitizer runtime with the available CRT. These are not sanitizer passes.
 - ESP32-S3 current API revision: **HW NOT VERIFIED**. Per-API cycles and isolated flash/RAM/stack: **NOT MEASURED**.
 - Exact commit `0abcd8b6ac2c2096695c4b7666008adecd542c22`: workflow [46309954033](https://github.com/Vanderhell/orderia/actions/runs/46309954033) reports 8/8 jobs failed before any step started. GitHub annotations state account payments failed or the spending limit must be increased. Remote tests therefore did not execute; this is NOT RUN, not a code-test failure or pass.
 
-All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The current revision registers and passes 115 CTest tests in each of the six configurations above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed.
+All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The post-relocation revision registers and passes 115 CTest tests in each of the six configurations above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed.
 
 ## Reproduce
 
