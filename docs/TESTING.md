@@ -35,3 +35,8 @@ ctest --test-dir build -C Debug --output-on-failure
 Passing direct-call checks and deterministic tests do not prove exhaustive correctness. Full independent mathematical contract review, current hardware verification, and sanitizer execution remain open.
 Direct C translation-unit integration was compiled and executed using `src/sort2_i32.c` alone. A whole-archive static link also passed. A prior-revision `nm` inspection found 54 global definitions (53 public APIs plus the private rank helper), no duplicate names, and no `pc_`-prefixed exported definitions; this symbol count is historical and has not been repeated after removing two public helpers.
 - Exact final source commit `ba1e1d4a15b061bd5105cef9534481965e7f9c37`: GitHub Actions run [45804100698](https://github.com/Vanderhell/orderia/actions/runs/45804100698) has 8/8 jobs marked failed before starting. Check-run annotations explicitly cite account payment/spending-limit status; no remote workflow step or test executed.
+
+
+## Linear lookup error differential coverage
+
+The direct orderia_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the same exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; the result is compared exactly. GCC 16.1.0 strict C99 Release CTest passed. The complete current Release CTest suite passed 116/116.

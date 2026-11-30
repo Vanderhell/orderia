@@ -196,7 +196,7 @@
 - **Declaration:** `bool orderia_lut_linear_error_i32(const int32_t *samples, uint32_t count, uint64_t *numerator);`
 - **Header:** [`lut_linear_error_i32.h`](../include/orderia/lut_linear_error_i32.h)
 - **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/missing_api_coverage.c`
+- **Direct test:** `tests/missing_api_coverage.c`, `tests/orderia_lut_linear_error_i32_differential.c`
 
 ### `orderia_lut_pack_size_u32`
 
