@@ -14,6 +14,8 @@
 
 ## Confirmed productization issues addressed
 
+- Added direct maintained differential coverage and public-header contracts for fixed-arity argmin/argmax (3 and 5 inputs). Strict GCC 16.1.0 C99 Debug and Release targeted CTest: **1/1 PASS** each. The independent scan oracle preserves first-index tie behavior; full API signatures and production algorithms were unchanged.
+
 - Public APIs use library-namespaced headers.
 - The private popcount dependency used by rank was moved behind an internal header; the algorithm body was retained.
 - CMake now uses unique `ORDERIA_*` options, explicit production sources, `Orderia::Orderia`, target-local strict flags, install/export rules and `find_package()` configuration.

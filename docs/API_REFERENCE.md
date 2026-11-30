@@ -1,30 +1,30 @@
-﻿### `orderia_argmax3_i32_experiment`
+### `orderia_argmax3_i32_experiment`
 
 - **Declaration:** `uint8_t orderia_argmax3_i32_experiment(int32_t a,int32_t b,int32_t c);`
 - **Header:** [`argmax3_i32_experiment.h`](../include/orderia/argmax3_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0970_argmax3-i32/tests/test_argmax3.c`
+- **Header contract:** Accepts any three `int32_t` values and returns the zero-based index of the maximum; ties select the lowest index. Result is 0..2.
+- **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0970_argmax3-i32/tests/test_argmax3.c`
 
 ### `orderia_argmax5_i32_experiment`
 
 - **Declaration:** `uint8_t orderia_argmax5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
 - **Header:** [`argmax5_i32_experiment.h`](../include/orderia/argmax5_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0972_argmax5-i32/tests/test_argmax5.c`
+- **Header contract:** Accepts any five `int32_t` values and returns the zero-based index of the maximum; ties select the lowest index. Result is 0..4.
+- **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0972_argmax5-i32/tests/test_argmax5.c`
 
 ### `orderia_argmin3_i32_experiment`
 
 - **Declaration:** `uint8_t orderia_argmin3_i32_experiment(int32_t a,int32_t b,int32_t c);`
 - **Header:** [`argmin3_i32_experiment.h`](../include/orderia/argmin3_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0969_argmin3-i32/tests/test_argmin3.c`
+- **Header contract:** Accepts any three `int32_t` values and returns the zero-based index of the minimum; ties select the lowest index. Result is 0..2.
+- **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0969_argmin3-i32/tests/test_argmin3.c`
 
 ### `orderia_argmin5_i32_experiment`
 
 - **Declaration:** `uint8_t orderia_argmin5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
 - **Header:** [`argmin5_i32_experiment.h`](../include/orderia/argmin5_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0971_argmin5-i32/tests/test_argmin5.c`
+- **Header contract:** Accepts any five `int32_t` values and returns the zero-based index of the minimum; ties select the lowest index. Result is 0..4.
+- **Direct test:** `tests/order_selection_differential.c`; preserved test: `tests/oracle/legacy_modules/0971_argmin5-i32/tests/test_argmin5.c`
 
 ### `orderia_bottom2_i32_experiment`
 
