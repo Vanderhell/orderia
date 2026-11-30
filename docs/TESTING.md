@@ -40,3 +40,7 @@ Direct C translation-unit integration was compiled and executed using `src/sort2
 ## Linear lookup error differential coverage
 
 The direct orderia_lut_linear_error_i32 test adds 100,000 fixed-seed full-int32 differential cases (sample counts 2..17), the maximum supported count of 65,536 with alternating INT32_MIN/INT32_MAX values, endpoint/extreme patterns, and invalid-pointer/count checks for unchanged output. The independent reference evaluates the exact rational deviation in the rearranged form `(sample[i] - first) * span - (last - first) * i`; results are compared exactly. GCC 16.1.0 strict C99 Release CTest passed 116/116. GitHub Actions run 46441905419 failed all eight jobs before any job step started; this run executed no tests and is NOT RUN remotely.
+
+## Low-bit mask differential test
+
+`tests/orderia_mask_low_u64_differential.c` exhausts all 256 possible `uint8_t` widths and adds 100,000 fixed-seed width cases against a shift-based reference guarded at widths 0 and 64. It verifies success for 0..64, rejection and unchanged output for 65..255, and NULL output rejection. GCC 16.1.0 strict C99 Release full CTest passed 117/117 (10.95 s); MSVC 19.42 Release full CTest passed 117/117 (6.25 s). No production defect was observed.

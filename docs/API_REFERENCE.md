@@ -233,7 +233,7 @@
 - **Declaration:** `bool orderia_mask_low_u64(uint8_t n, uint64_t *mask);`
 - **Header:** [`mask_low_u64.h`](../include/orderia/mask_low_u64.h)
 - **Header contract:** Build a mask with the lowest n bits set; accepts widths 0 through 64.
-- **Direct test:** `tests/missing_api_coverage.c`
+- **Direct test:** `tests/missing_api_coverage.c`, `tests/orderia_mask_low_u64_differential.c`
 
 ### `orderia_transition_max_gap_u32`
 
