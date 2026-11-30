@@ -6,6 +6,8 @@
 extern "C" {
 #endif
 
+/* Return the second value in ascending order, counting duplicate inputs as
+ * separate elements. */
 int32_t orderia_second_min5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);
 
 #ifdef __cplusplus

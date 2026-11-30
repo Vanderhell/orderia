@@ -30,22 +30,22 @@
 
 - **Declaration:** `bool orderia_bottom2_i32_experiment(const int32_t *values,size_t count,int32_t *smallest,int32_t *second_smallest);`
 - **Header:** [`bottom2_i32_experiment.h`](../include/orderia/bottom2_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0974_bottom2-i32/tests/test_bottom2.c`
+- **Header contract:** Requires non-NULL input, count>=2, and two distinct non-NULL output pointers. Writes the two smallest values, counting duplicates separately; invalid inputs fail without writing either output.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0974_bottom2-i32/tests/test_bottom2.c`
 
 ### `orderia_closest_of3_i32_experiment`
 
 - **Declaration:** `int32_t orderia_closest_of3_i32_experiment(int32_t a,int32_t b,int32_t c);`
 - **Header:** [`closest_of3_i32_experiment.h`](../include/orderia/closest_of3_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0978_closest-of3-i32/tests/test_closest3.c`
+- **Header contract:** Returns the input with smallest absolute magnitude, preserving the first input on ties. The magnitude of INT32_MIN is handled as 2^31.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0978_closest-of3-i32/tests/test_closest3.c`
 
 ### `orderia_farthest_of3_i32_experiment`
 
 - **Declaration:** `int32_t orderia_farthest_of3_i32_experiment(int32_t a,int32_t b,int32_t c);`
 - **Header:** [`farthest_of3_i32_experiment.h`](../include/orderia/farthest_of3_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0979_farthest-of3-i32/tests/test_farthest3.c`
+- **Header contract:** Returns the input with largest absolute magnitude, preserving the first input on ties. The magnitude of INT32_MIN is handled as 2^31.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0979_farthest-of3-i32/tests/test_farthest3.c`
 
 ### `orderia_rank1_u64`
 
@@ -58,29 +58,29 @@
 
 - **Declaration:** `void orderia_rank3_i32_experiment(int32_t a,int32_t b,int32_t c,uint8_t ranks[3]);`
 - **Header:** [`rank3_i32_experiment.h`](../include/orderia/rank3_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0975_rank3-i32/tests/test_rank3.c`
+- **Header contract:** Assigns zero-based ascending ranks, breaking equal-value ties by input position. ranks must point to three writable bytes.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0975_rank3-i32/tests/test_rank3.c`
 
 ### `orderia_rank5_i32_experiment`
 
 - **Declaration:** `void orderia_rank5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e,uint8_t ranks[5]);`
 - **Header:** [`rank5_i32_experiment.h`](../include/orderia/rank5_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0976_rank5-i32/tests/test_rank5.c`
+- **Header contract:** Assigns zero-based ascending ranks, breaking equal-value ties by input position. ranks must point to five writable bytes.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0976_rank5-i32/tests/test_rank5.c`
 
 ### `orderia_second_max5_i32_experiment`
 
 - **Declaration:** `int32_t orderia_second_max5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
 - **Header:** [`second_max5_i32_experiment.h`](../include/orderia/second_max5_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0968_second-max5-i32/tests/test_second_max5.c`
+- **Header contract:** Returns the second element in descending order of five inputs, counting duplicates as separate elements. All int32_t values are accepted.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0968_second-max5-i32/tests/test_second_max5.c`
 
 ### `orderia_second_min5_i32_experiment`
 
 - **Declaration:** `int32_t orderia_second_min5_i32_experiment(int32_t a,int32_t b,int32_t c,int32_t d,int32_t e);`
 - **Header:** [`second_min5_i32_experiment.h`](../include/orderia/second_min5_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0967_second-min5-i32/tests/test_second_min5.c`
+- **Header contract:** Returns the second element in ascending order of five inputs, counting duplicates as separate elements. All int32_t values are accepted.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0967_second-min5-i32/tests/test_second_min5.c`
 
 ### `orderia_select1_u64`
 
@@ -93,15 +93,15 @@
 
 - **Declaration:** `bool orderia_select_k_small_i32_experiment(const int32_t *values,size_t count,size_t k,int32_t *selected);`
 - **Header:** [`select_k_small_i32_experiment.h`](../include/orderia/select_k_small_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0977_select-k-small-i32/tests/test_select_k.c`
+- **Header contract:** Selects the zero-based k-th value in ascending order. Requires non-NULL input/output, count>0 and k<count; equal values are ordered by input position. Invalid parameters fail without writing output.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0977_select-k-small-i32/tests/test_select_k.c`
 
 ### `orderia_top2_i32_experiment`
 
 - **Declaration:** `bool orderia_top2_i32_experiment(const int32_t *values,size_t count,int32_t *largest,int32_t *second_largest);`
 - **Header:** [`top2_i32_experiment.h`](../include/orderia/top2_i32_experiment.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
-- **Direct test:** `tests/oracle/legacy_modules/0973_top2-i32/tests/test_top2.c`
+- **Header contract:** Requires non-NULL input, count>=2, and two distinct non-NULL output pointers. Writes the two largest values, counting duplicates separately; invalid inputs fail without writing either output.
+- **Direct test:** `tests/selection_family_differential.c`; preserved test: `tests/oracle/legacy_modules/0973_top2-i32/tests/test_top2.c`
 
 ## Sorting and set operations
 
@@ -109,14 +109,14 @@
 
 - **Declaration:** `bool orderia_dedup_sorted_i32(int32_t *sorted, size_t count, size_t *out_count);`
 - **Header:** [`dedup_sorted_i32.h`](../include/orderia/dedup_sorted_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Compacts adjacent duplicates from a nondecreasing input in place. On success, the unique prefix and output count are valid; NULL input is allowed only for count=0. Failure preserves input and output.
 - **Direct test:** `tests/dedup_sorted_i32_test_dedup_sorted_i32.c`, `tests/oracle/legacy_modules/1839_dedup-sorted-i32/tests/test_dedup_sorted_i32.c`
 
 ### `orderia_order_pair_i32`
 
 - **Declaration:** `bool orderia_order_pair_i32(int32_t values[2]);`
 - **Header:** [`order_pair_i32.h`](../include/orderia/order_pair_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Sorts exactly two int32_t values in ascending order in place. NULL fails without a write.
 - **Direct test:** `tests/missing_api_coverage.c`
 
 ### `orderia_sort2_i32`
@@ -130,21 +130,21 @@
 
 - **Declaration:** `bool orderia_sort_network8_i32(int32_t values[8]);`
 - **Header:** [`sort_network8_i32.h`](../include/orderia/sort_network8_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Sorts exactly eight int32_t values in ascending order in place. NULL fails without a write.
 - **Direct test:** `tests/sort_network8_i32_test_network8.c`, `tests/oracle/legacy_modules/1828_sort-network8-i32/tests/test_network8.c`
 
 ### `orderia_sorted_gap_max_i32`
 
 - **Declaration:** `bool orderia_sorted_gap_max_i32(const int32_t *sorted, size_t count, uint32_t *out_gap);`
 - **Header:** [`sorted_gap_max_i32.h`](../include/orderia/sorted_gap_max_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Returns the maximum adjacent difference in a nondecreasing int32_t range. Empty and one-element ranges succeed with zero; NULL input is allowed only for count=0, and failures preserve output.
 - **Direct test:** `tests/sorted_gap_max_i32_test_sorted_gap_max_i32.c`, `tests/oracle/legacy_modules/1840_sorted-gap-max-i32/tests/test_sorted_gap_max_i32.c`
 
 ### `orderia_unique_sorted_count_i32`
 
 - **Declaration:** `bool orderia_unique_sorted_count_i32(const int32_t *sorted, size_t count, size_t *out_count);`
 - **Header:** [`unique_sorted_count_i32.h`](../include/orderia/unique_sorted_count_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Counts distinct adjacent values in a nondecreasing int32_t range. Empty ranges succeed with zero; NULL input is allowed only for count=0, and failures preserve output.
 - **Direct test:** `tests/unique_sorted_count_i32_test_unique_sorted_count_i32.c`, `tests/oracle/legacy_modules/1838_unique-sorted-count-i32/tests/test_unique_sorted_count_i32.c`
 
 ## Lookup tables and approximation
@@ -160,14 +160,14 @@
 
 - **Declaration:** `bool orderia_lookup_mirrored_i32(const int32_t *table, size_t count, int32_t index, int32_t *value);`
 - **Header:** [`lookup_mirrored_i32.h`](../include/orderia/lookup_mirrored_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Mirrors table indexing with endpoint repetition and period 2*count. Requires non-NULL table/output and count>0; failure preserves output.
 - **Direct test:** `tests/lookup_mirrored_i32_test_lookup.c`, `tests/oracle/legacy_modules/0852_lookup-mirrored-i32/tests/test_lookup.c`
 
 ### `orderia_lookup_wrapped_i32`
 
 - **Declaration:** `bool orderia_lookup_wrapped_i32(const int32_t *table, size_t count, int32_t index, int32_t *value);`
 - **Header:** [`lookup_wrapped_i32.h`](../include/orderia/lookup_wrapped_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Indexes by mathematical modulo count, including negative int32 indices. Requires non-NULL table/output and count>0; failure preserves output.
 - **Direct test:** `tests/lookup_wrapped_i32_test_lookup.c`, `tests/oracle/legacy_modules/0851_lookup-wrapped-i32/tests/test_lookup.c`
 
 ### `orderia_lut_base_delta_i32`
@@ -195,7 +195,7 @@
 
 - **Declaration:** `bool orderia_lut_linear_error_i32(const int32_t *samples, uint32_t count, uint64_t *numerator);`
 - **Header:** [`lut_linear_error_i32.h`](../include/orderia/lut_linear_error_i32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Returns the maximum absolute chord-residual numerator for interior samples. Requires non-NULL pointers and 2<=count<=65536; failure preserves output.
 - **Direct test:** `tests/missing_api_coverage.c`, `tests/orderia_lut_linear_error_i32_differential.c`
 
 ### `orderia_lut_pack_size_u32`
@@ -239,14 +239,14 @@
 
 - **Declaration:** `bool orderia_transition_max_gap_u32(uint32_t word, uint8_t *maximum_gap);`
 - **Header:** [`transition_max_gap_u32.h`](../include/orderia/transition_max_gap_u32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Returns the maximum distance between consecutive transition boundaries in the 32-bit word. Fewer than two transitions or NULL output returns false and preserves output.
 - **Direct test:** `tests/transition_max_gap_u32_differential.c`, `tests/oracle/legacy_modules/2215_transition-max-gap-u32/tests/differential.c`
 
 ### `orderia_transition_min_gap_u32`
 
 - **Declaration:** `bool orderia_transition_min_gap_u32(uint32_t word, uint8_t *minimum_gap);`
 - **Header:** [`transition_min_gap_u32.h`](../include/orderia/transition_min_gap_u32.h)
-- **Header contract:** No further range or failure contract is stated in the public header.
+- **Header contract:** Returns the minimum distance between consecutive transition boundaries in the 32-bit word. Fewer than two transitions or NULL output returns false and preserves output.
 - **Direct test:** `tests/transition_min_gap_u32_differential.c`, `tests/oracle/legacy_modules/2214_transition-min-gap-u32/tests/differential.c`
 
 ## Polynomial analysis

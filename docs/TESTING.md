@@ -10,7 +10,7 @@
 
 ## Executed host evidence
 
-- Current selector-family test addition: GCC 16.1.0, strict C99, Debug and Release, target `orderia_test_1f015eaa7b44`: **1/1 PASS** in each configuration. The test covers four APIs with exhaustive small and boundary tuples, `INT32_MIN`/`INT32_MAX`, and 100,000 fixed-seed full-width tuples per arity. This is targeted evidence; it does not rerun or replace the full 115-test matrix recorded below.
+- Current selector-family revision: GCC 16.1.0, Windows x64, Ninja, strict warnings, Debug and Release with archived oracle tests enabled: **119/119 CTest PASS** in each configuration. `order_selection_differential.c` covers four argmin/argmax functions with exhaustive small and boundary tuples, `INT32_MIN`/`INT32_MAX`, and 100,000 fixed-seed full-width tuples per arity. `selection_family_differential.c` covers nine additional APIs with an independent unsigned-magnitude reference, stable pairwise rank model, insertion-sorted reference arrays, boundary tuples, invalid-input/output-preservation checks and 100,000 fixed-seed full-width tuples. Test checks remain active in Release.
 
 - After moving the preserved module tree, GCC 16.1.0 (MinGW x64), Clang 22.1.8 (GNU Windows target), and MSVC 19.42.34444.0 each passed Debug and Release: **115/115 CTest tests** in every configuration (2026-11-30).
 - Preserved module implementation compile target: PASS under GCC, Clang and MSVC in Debug/Release configurations.
@@ -22,7 +22,7 @@
 - Exact commit `0abcd8b6ac2c2096695c4b7666008adecd542c22`: workflow [46309954033](https://github.com/Vanderhell/orderia/actions/runs/46309954033) reports 8/8 jobs failed before any step started. GitHub annotations state account payments failed or the spending limit must be increased. Remote tests therefore did not execute; this is NOT RUN, not a code-test failure or pass.
 - Archive-relocation commit `07853744ebaf7508459c90a3ab0294837c3a05e1`: workflow [46382796574](https://github.com/Vanderhell/orderia/actions/runs/46382796574) likewise has all eight jobs blocked before the first step by account billing/spending enforcement. Remote validation of this change is **BLOCKED / NOT RUN**.
 
-All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The pre-differential post-relocation revision registered and passed 115 CTest tests in each of the six configurations above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed.
+All 51 current public headers compile independently, and all headers compile together in C++. `tests/missing_api_coverage.c` directly exercises 12 APIs that lacked another direct call, with boundary, invalid-input, output-preservation, in-place, and known-answer checks where applicable. Test checks remain active in Release. The earlier post-relocation revision registered and passed 115 CTest tests in the six configurations recorded above. The generated C and C++ public-header smoke files were corrected to separate include directives and declarations with newlines; strict compilation then passed. The new current GCC revision has 119 registered tests; Clang/MSVC were not rerun for these latest tests and header comments.
 
 ## Reproduce
 

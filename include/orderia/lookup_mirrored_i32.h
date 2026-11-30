@@ -8,6 +8,9 @@
 extern "C" {
 #endif
 
+/* Read an index from a mirrored table: each endpoint is repeated at a turn,
+ * with period 2*count. Requires a non-NULL table, nonzero count and output;
+ * failure leaves *value unchanged. */
 bool orderia_lookup_mirrored_i32(const int32_t *table, size_t count, int32_t index,
                             int32_t *value);
 

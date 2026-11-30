@@ -8,6 +8,9 @@
 extern "C" {
 #endif
 
+/* Select the zero-based k-th value in ascending order. Requires count>0,
+ * k<count and non-NULL pointers; ties are ordered by input position. Failure
+ * leaves *selected unchanged. */
 bool orderia_select_k_small_i32_experiment(const int32_t *values,size_t count,size_t k,int32_t *selected);
 
 #ifdef __cplusplus

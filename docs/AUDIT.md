@@ -15,6 +15,7 @@
 ## Confirmed productization issues addressed
 
 - Added direct maintained differential coverage and public-header contracts for fixed-arity argmin/argmax (3 and 5 inputs). Strict GCC 16.1.0 C99 Debug and Release targeted CTest: **1/1 PASS** each. The independent scan oracle preserves first-index tie behavior; full API signatures and production algorithms were unchanged.
+- Added `tests/selection_family_differential.c` for closest/farthest magnitude selection, rank3/rank5, second min/max, top2/bottom2, and k-th selection. Independent references use unsigned magnitudes, stable pairwise ranks, and insertion-sorted arrays. Boundary tuples, `INT32_MIN`/`INT32_MAX`, ties, invalid parameters, output preservation, and 100,000 deterministic full-width tuples pass. Added accurate contracts for these APIs and ten sequence/table/transition APIs after checking their implementations. Full strict GCC 16.1.0 C99 Debug and Release CTest: **119/119 PASS** each. No production code changed.
 
 - Public APIs use library-namespaced headers.
 - The private popcount dependency used by rank was moved behind an internal header; the algorithm body was retained.

@@ -8,6 +8,10 @@
 extern "C" {
 #endif
 
+/* Compact adjacent duplicates from a nondecreasing array in place. On
+ * success, *out_count is the number of unique values and that prefix contains
+ * the result. sorted may be NULL only when count is zero. Failure leaves the
+ * array and output count unchanged. */
 bool orderia_dedup_sorted_i32(int32_t *sorted, size_t count, size_t *out_count);
 
 #ifdef __cplusplus

@@ -7,6 +7,8 @@
 extern "C" {
 #endif
 
+/* Sort two int32_t values ascending in place. values must point to two
+ * writable elements; NULL fails without a write. */
 bool orderia_order_pair_i32(int32_t values[2]);
 
 #ifdef __cplusplus
