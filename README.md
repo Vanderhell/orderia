@@ -1,4 +1,4 @@
-﻿<p align="center"><img src="assets/banner.svg" alt="Orderia"></p>
+<p align="center"><img src="assets/banner.svg" alt="Orderia"></p>
 
 # Orderia
 
@@ -25,7 +25,8 @@ CMake consumers link `Orderia::Orderia` using `add_subdirectory()` or an install
 
 ## Validation status
 
-After relocating the preserved module archive to `tests/oracle/legacy_modules/`, the current local revision passes 115/115 CTest tests under GCC 16.1.0, Clang 22.1.8, and MSVC 19.42.34444.0 in Debug and Release for each compiler. Local ASan/UBSan remain **NOT RUN** because compatible runtimes are unavailable. GitHub Actions run `46382796574` for this change was blocked before all eight jobs could start by an account payment/spending-limit restriction; remote validation is **NOT RUN**. ESP32-S3 current API-level validation is **HW NOT VERIFIED**; per-function cycles and isolated flash, static RAM and stack are **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md) and [Performance](docs/PERFORMANCE.md) for scope and evidence.
+Orderia exposes 51 callable APIs. GCC 16.1.0 and MSVC 19.42 each passed 117/117 CTest entries on the latest recorded test revision; Clang 22.1.8 passed 115/115 on an earlier revision. ASan and UBSan: NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-operation cycles and isolated flash, RAM, and stack: NOT MEASURED. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
+
 
 ## Documentation
 
