@@ -17,6 +17,26 @@
 
 #define CHECK(x) do { if (!(x)) { fprintf(stderr, "failed %s:%d: %s\n", __FILE__, __LINE__, #x); return 1; } } while (0)
 
+static uint32_t next_u32(uint32_t *state)
+{
+    uint32_t x = *state;
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    *state = x;
+    return x;
+}
+
+static int64_t horner_reference(const int32_t *coefficients, uint32_t count, int32_t x)
+{
+    int64_t value = coefficients[0];
+    uint32_t i;
+    for (i = 1u; i < count; ++i) {
+        value = value * (int64_t)x + (int64_t)coefficients[i];
+    }
+    return value;
+}
+
 int main(void)
 {
     uint32_t u32;
@@ -119,6 +139,35 @@ int main(void)
         { const int32_t huge[] = {INT32_MAX, INT32_MAX};
           CHECK(!orderia_poly_i32_horner(huge, 2u, INT32_MAX, &value) && value == 123); }
         CHECK(!orderia_poly_i32_horner(coefficients, 3u, 5, NULL));
+    }
+    {
+        uint32_t state = UINT32_C(0x84A63D29);
+        uint32_t iteration;
+        for (iteration = 0u; iteration < UINT32_C(100000); ++iteration) {
+            int32_t coefficients[8];
+            const uint32_t count = 1u + next_u32(&state) % 8u;
+            const int32_t x = (int32_t)(next_u32(&state) % 5u) - 2;
+            int64_t expected;
+            int32_t actual = INT32_C(0x12345678);
+            uint32_t i;
+            for (i = 0u; i < count; ++i) {
+                coefficients[i] = (int32_t)(next_u32(&state) % 201u) - 100;
+            }
+            expected = horner_reference(coefficients, count, x);
+            CHECK(expected >= INT32_MIN && expected <= INT32_MAX);
+            CHECK(orderia_poly_i32_horner(coefficients, count, x, &actual));
+            CHECK(actual == (int32_t)expected);
+        }
+    }
+    {
+        const int32_t single_min[] = {INT32_MIN};
+        const int32_t overflow[] = {INT32_MAX, 1};
+        int32_t actual = 7;
+        CHECK(orderia_poly_i32_horner(single_min, 1u, INT32_MIN, &actual));
+        CHECK(actual == INT32_MIN);
+        actual = 7;
+        CHECK(!orderia_poly_i32_horner(overflow, 2u, 1, &actual));
+        CHECK(actual == 7);
     }
     return 0;
 }
