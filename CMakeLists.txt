@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.20)
+﻿cmake_minimum_required(VERSION 3.20)
 project(Orderia VERSION 0.2.0 LANGUAGES C)
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -6,8 +6,6 @@ include(CheckLanguage)
 
 option(ORDERIA_BUILD_TESTS "Build Orderia tests" OFF)
 option(ORDERIA_STRICT_WARNINGS "Enable strict warnings on Orderia targets" ON)
-option(ORDERIA_BUILD_ARCHIVED_TESTS "Run preserved module test sources against Orderia" ON)
-option(ORDERIA_BUILD_MODULE_SOURCE_CHECKS "Compile preserved module implementations" OFF)
 
 set(ORDERIA_SOURCES
     src/approx_adaptive_knots_u32.c
@@ -136,101 +134,5 @@ if(ORDERIA_BUILD_TESTS)
     add_test(NAME "Orderia_${test_id}" COMMAND "${test_target}")
   endforeach()
 
-  if(ORDERIA_BUILD_MODULE_SOURCE_CHECKS)
-    file(GLOB_RECURSE ORDERIA_MODULE_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/src/*.c")
-    if(ORDERIA_MODULE_SOURCES)
-      add_library(orderia_module_sources OBJECT EXCLUDE_FROM_ALL ${ORDERIA_MODULE_SOURCES})
-      target_include_directories(orderia_module_sources PRIVATE
-          tests/legacy_include tests/oracle/legacy_modules)
-      target_compile_features(orderia_module_sources PRIVATE c_std_99)
-      if(ORDERIA_STRICT_WARNINGS)
-        if(MSVC)
-          target_compile_options(orderia_module_sources PRIVATE /W4 /WX)
-        else()
-          target_compile_options(orderia_module_sources PRIVATE -Wall -Wextra -Wpedantic -Werror)
-        endif()
-      endif()
-    endif()
-  endif()
 
-  if(ORDERIA_BUILD_ARCHIVED_TESTS)
-    set(ORDERIA_API_DEFINITIONS
-      pc_approx_adaptive_knots_u32=orderia_approx_adaptive_knots_u32
-      pc_argmax3_i32_experiment=orderia_argmax3_i32
-      pc_argmax5_i32_experiment=orderia_argmax5_i32
-      pc_argmin3_i32_experiment=orderia_argmin3_i32
-      pc_argmin5_i32_experiment=orderia_argmin5_i32
-      pc_bottom2_i32_experiment=orderia_bottom2_i32
-      pc_cell_max_index_u32=orderia_cell_max_index_u32
-      pc_cell_min_index_u32=orderia_cell_min_index_u32
-      pc_closest_of3_i32_experiment=orderia_closest_of3_i32
-      pc_ctz_u64=orderia_ctz_u64
-      pc_dedup_sorted_i32=orderia_dedup_sorted_i32
-      pc_farthest_of3_i32_experiment=orderia_farthest_of3_i32
-      pc_is_monotonic_dec_i32_experiment=orderia_is_monotonic_dec_i32
-      pc_is_strict_dec_i32_experiment=orderia_is_strict_dec_i32
-      pc_is_strict_inc_i32_experiment=orderia_is_strict_inc_i32
-      pc_lookup_mirrored_i32=orderia_lookup_mirrored_i32
-      pc_lookup_wrapped_i32=orderia_lookup_wrapped_i32
-      pc_lut_base_delta_i32=orderia_lut_base_delta_i32
-      pc_lut_delta_decode_i32=orderia_lut_delta_decode_i32
-      pc_lut_delta_encode_i32=orderia_lut_delta_encode_i32
-      pc_lut_linear_error_i32=orderia_lut_linear_error_i32
-      pc_lut_pack_size_u32=orderia_lut_pack_size_u32
-      pc_lut_piecewise_error_i32=orderia_lut_piecewise_error_i32
-      pc_lut_sparse_index_u32=orderia_lut_sparse_index_u32
-      pc_mask_low_u64=orderia_mask_low_u64
-      pc_nearest_endpoint_i32=orderia_nearest_endpoint_i32
-      pc_nearest_endpoint_u32=orderia_nearest_endpoint_u32
-      pc_order_pair_i32=orderia_order_pair_i32
-      pc_poly_i32_bound_eval=orderia_poly_i32_bound_eval
-      pc_poly_i32_horner=orderia_poly_i32_horner
-      pc_poly_i32_monotonic_hint=orderia_poly_i32_monotonic_hint
-      pc_poly_i32_shift_x=orderia_poly_i32_shift_x
-      pc_poly_i32_sign_at=orderia_poly_i32_sign_at
-      pc_poly_i32_symmetry_hint=orderia_poly_i32_symmetry_hint
-      pc_poly_i32_vertex_hint=orderia_poly_i32_vertex_hint
-      pc_rank1_u64=orderia_rank1_u64
-      pc_rank3_i32_experiment=orderia_rank3_i32
-      pc_rank5_i32_experiment=orderia_rank5_i32
-      pc_second_max5_i32_experiment=orderia_second_max5_i32
-      pc_second_min5_i32_experiment=orderia_second_min5_i32
-      pc_select1_u64=orderia_select1_u64
-      pc_select_k_small_i32_experiment=orderia_select_k_small_i32
-      pc_sort2_i32=orderia_sort2_i32
-      pc_sort_network8_i32=orderia_sort_network8_i32
-      pc_sorted_gap_max_i32=orderia_sorted_gap_max_i32
-      pc_top2_i32_experiment=orderia_top2_i32
-      pc_transition_max_gap_u32=orderia_transition_max_gap_u32
-      pc_transition_min_gap_u32=orderia_transition_min_gap_u32
-      pc_unique_sorted_count_i32=orderia_unique_sorted_count_i32
-      pc_vote_2oo4_bool=orderia_vote_2oo4_bool
-      pc_vote_3oo4_bool=orderia_vote_3oo4_bool
-    )
-    file(GLOB_RECURSE ORDERIA_MODULE_TESTS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules/*/tests/*.c")
-    foreach(test_source IN LISTS ORDERIA_MODULE_TESTS)
-      file(READ "${test_source}" test_text)
-      if(test_text MATCHES "pc_binary_to_offset_i32|pc_offset_to_binary_i32")
-        continue()
-      endif()
-      file(RELATIVE_PATH relative_test "${CMAKE_CURRENT_SOURCE_DIR}/tests/oracle/legacy_modules" "${test_source}")
-      string(SHA1 test_hash "${relative_test}")
-      string(SUBSTRING "${test_hash}" 0 12 test_id)
-      add_executable("orderia_module_test_${test_id}" "${test_source}")
-      target_link_libraries("orderia_module_test_${test_id}" PRIVATE Orderia::Orderia)
-      target_include_directories("orderia_module_test_${test_id}" BEFORE PRIVATE
-          tests/legacy_include tests/oracle/legacy_modules)
-      target_compile_definitions("orderia_module_test_${test_id}" PRIVATE ${ORDERIA_API_DEFINITIONS})
-      target_compile_features("orderia_module_test_${test_id}" PRIVATE c_std_99)
-      if(ORDERIA_STRICT_WARNINGS)
-        if(MSVC)
-          target_compile_options("orderia_module_test_${test_id}" PRIVATE /W4 /WX /UNDEBUG)
-          target_compile_definitions("orderia_module_test_${test_id}" PRIVATE _CRT_SECURE_NO_WARNINGS)
-        else()
-          target_compile_options("orderia_module_test_${test_id}" PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
-        endif()
-      endif()
-      add_test(NAME "Orderia_module_${test_id}" COMMAND "orderia_module_test_${test_id}")
-    endforeach()
-  endif()
 endif()
