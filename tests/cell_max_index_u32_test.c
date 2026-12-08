@@ -1,5 +1,6 @@
 #include <orderia/cell_max_index_u32.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <stdio.h>
 
 int main(void)
@@ -23,12 +24,12 @@ int main(void)
     while (scanf("%zu", &count) == 1) {
         if (count == 0 || count > 64) return 7;
         for (i = 0; i < count; ++i) {
-            if (scanf("%u", &values[i]) != 1) return 8;
+            if (scanf("%" SCNu32, &values[i]) != 1) return 8;
         }
-        if (scanf("%u", &expected) != 1) return 9;
+        if (scanf("%" SCNu32, &expected) != 1) return 9;
         if (!orderia_cell_max_index_u32(values, count, &out)) return 10;
         if (out != expected) return 11;
-        printf("%u\n", out);
+        printf("%" PRIu32 "\n", out);
     }
     puts("PASS: maximum index boundaries and differential vectors");
     return 0;

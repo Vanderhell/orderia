@@ -11,3 +11,4 @@
 *.user
 *.sln
 *.vcxproj*
+tests/hardware_esp32s3/sdkconfig
