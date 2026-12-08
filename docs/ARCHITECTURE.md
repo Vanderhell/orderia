@@ -1,14 +1,12 @@
-﻿# Orderia architecture and integration
+# Orderia architecture and integration
 
 ## Layout
 
 - `include/orderia/`: public, self-contained C99 headers.
 - `src/`: explicit production source list, including a private rank helper under `src/internal/`.
 - `tests/`: direct product API tests.
-- `tests/oracle/legacy_modules/`: preserved original test and source snapshots for regression comparison. These are not installed or exposed as public headers.
 - `cmake/`: installed package configuration.
 
-The public namespace is `orderia_`. CMake aliases the static library as `Orderia::Orderia`; test-only legacy symbol mappings are scoped to preserved original module tests.
 
 ## CMake consumption
 

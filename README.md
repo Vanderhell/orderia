@@ -25,16 +25,7 @@ CMake consumers link `Orderia::Orderia` using `add_subdirectory()` or an install
 
 ## Validation status
 
-Orderia exposes 51 callable APIs. GCC 16.1.0 and MSVC 19.42 each passed 117/117 CTest entries on the latest recorded test revision; Clang 22.1.8 passed 115/115 on an earlier revision. ASan and UBSan: NOT RUN. ESP32-S3: HW NOT VERIFIED. Per-operation cycles and isolated flash, RAM, and stack: NOT MEASURED. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
-
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
 
 ## License
 
