@@ -1,4 +1,4 @@
-set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
+﻿set(ROOT "${CMAKE_CURRENT_LIST_DIR}/../../..")
 set(HW_TEST_SOURCES
 "${ROOT}/tests/cell_max_index_u32_test.c"
 "${ROOT}/tests/cell_min_index_u32_test.c"
@@ -84,10 +84,12 @@ set(HW_LIBRARY_SOURCES
 "${ROOT}/src/vote_2oo4_bool.c"
 "${ROOT}/src/vote_3oo4_bool.c"
 )
-idf_component_register(SRCS "runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
+idf_component_register(SRCS "runner.c" "hw_trace.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   INCLUDE_DIRS "${ROOT}/include" "${ROOT}/src" "${ROOT}/tests")
 set_source_files_properties("runner.c" ${HW_TEST_SOURCES} ${HW_LIBRARY_SOURCES}
   PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG")
+set_source_files_properties(${HW_LIBRARY_SOURCES}
+  PROPERTIES COMPILE_OPTIONS "-std=gnu99;-O3;-UNDEBUG;-finstrument-functions" )
 set_source_files_properties("${ROOT}/tests/cell_max_index_u32_test.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_0)
 set_source_files_properties("${ROOT}/tests/cell_min_index_u32_test.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_1)
 set_source_files_properties("${ROOT}/tests/dedup_sorted_i32_test_dedup_sorted_i32.c" PROPERTIES COMPILE_DEFINITIONS main=hw_test_2)
